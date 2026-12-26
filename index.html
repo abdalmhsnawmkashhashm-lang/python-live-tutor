@@ -1,0 +1,3861 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مُعلّم بايثون المباشر — محرر يسأل ويعلم</title>
+  <meta name="theme-color" content="#0d1117" id="theme-color-meta" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="معلم بايثون" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="64x64" href="./icon-64.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png" />
+  <style>
+    * { box-sizing: border-box; }
+    :root {
+      color-scheme: dark;
+      --background: #0d1117;
+      --content: #131b26;
+      --card: #161f2c;
+      --sidebar: #161f2c;
+      --border: #2c3a4f;
+      --card-border: #222e40;
+      --foreground: #e6edf3;
+      --muted-foreground: #94a3b8;
+      --placeholder: #64748b;
+      --code-foreground: #e2e8f0;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --secondary: #1f2b3c;
+      --secondary-foreground: #e6edf3;
+      --accent: #1e2a3b;
+      --link: #60a5fa;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --error: #f87171;
+      --chart-1: #38bdf8;
+      --chart-2: #2dd4bf;
+      --chart-3: #fbbf24;
+      --chart-5: #fb923c;
+    }
+    html[data-theme="light"] {
+      color-scheme: light;
+      --background: #f4f6f9;
+      --content: #eef2f7;
+      --card: #ffffff;
+      --sidebar: #ffffff;
+      --border: #cbd5e1;
+      --card-border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --placeholder: #64748b;
+      --code-foreground: #1e293b;
+      --primary: #1d4ed8;
+      --primary-foreground: #ffffff;
+      --secondary: #e2e8f0;
+      --secondary-foreground: #0f172a;
+      --accent: #e8eef7;
+      --link: #1d4ed8;
+      --success: #059669;
+      --warning: #b45309;
+      --error: #dc2626;
+      --chart-1: #0369a1;
+      --chart-2: #0f766e;
+      --chart-3: #b45309;
+      --chart-5: #c2410c;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--foreground);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Arabic", "Cairo", "Tajawal", Tahoma, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -webkit-text-size-adjust: 100%;
+    }
+    body {
+      padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+    }
+    button, input, textarea { font-family: inherit; color: inherit; }
+    button { cursor: pointer; touch-action: manipulation; background: transparent; border: 0; }
+    button:disabled { cursor: not-allowed; }
+    table { border-collapse: collapse; }
+    .antialiased { -webkit-font-smoothing: antialiased; }
+
+    /* Layout & Spacing */
+    .hidden { display: none !important; }
+    .block { display: block; }
+    .flex { display: flex; }
+    .inline-flex { display: inline-flex; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .flex-1 { flex: 1 1 0%; }
+    .shrink-0 { flex-shrink: 0; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .justify-end { justify-content: flex-end; }
+    .grid { display: grid; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .relative { position: relative; }
+    .absolute { position: absolute; }
+    .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+
+    .gap-0\.5 { gap: 2px; }
+    .gap-1 { gap: 4px; }
+    .gap-1\.5 { gap: 6px; }
+    .gap-2 { gap: 8px; }
+    .gap-2\.5 { gap: 10px; }
+    .gap-3 { gap: 12px; }
+    .space-y-0\.5 > * + * { margin-top: 2px; }
+    .space-y-1 > * + * { margin-top: 4px; }
+    .space-y-1\.5 > * + * { margin-top: 6px; }
+    .space-y-2 > * + * { margin-top: 8px; }
+    .space-y-2\.5 > * + * { margin-top: 10px; }
+    .space-y-3 > * + * { margin-top: 12px; }
+    .space-y-4 > * + * { margin-top: 16px; }
+
+    .m-0 { margin: 0; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .my-1\.5 { margin-top: 6px; margin-bottom: 6px; }
+    .mt-0\.5 { margin-top: 2px; }
+    .mt-1 { margin-top: 4px; }
+    .mb-1 { margin-bottom: 4px; }
+    .mr-1 { margin-right: 4px; }
+
+    .p-0 { padding: 0; }
+    .p-0\.5 { padding: 2px; }
+    .p-2 { padding: 8px; }
+    .p-2\.5 { padding: 10px; }
+    .p-3 { padding: 12px; }
+    .p-3\.5 { padding: 14px; }
+    .p-4 { padding: 16px; }
+    .px-1\.5 { padding-left: 6px; padding-right: 6px; }
+    .px-2 { padding-left: 8px; padding-right: 8px; }
+    .px-2\.5 { padding-left: 10px; padding-right: 10px; }
+    .px-3 { padding-left: 12px; padding-right: 12px; }
+    .px-3\.5 { padding-left: 14px; padding-right: 14px; }
+    .px-4 { padding-left: 16px; padding-right: 16px; }
+    .py-0\.5 { padding-top: 2px; padding-bottom: 2px; }
+    .py-1 { padding-top: 4px; padding-bottom: 4px; }
+    .py-1\.5 { padding-top: 6px; padding-bottom: 6px; }
+    .py-2 { padding-top: 8px; padding-bottom: 8px; }
+    .py-2\.5 { padding-top: 10px; padding-bottom: 10px; }
+    .py-3 { padding-top: 12px; padding-bottom: 12px; }
+    .py-6 { padding-top: 24px; padding-bottom: 24px; }
+    .pt-1 { padding-top: 4px; }
+    .pt-2\.5 { padding-top: 10px; }
+    .pt-\[12px\] { padding-top: 12px; }
+    .pb-3 { padding-bottom: 12px; }
+    .pb-\[12px\] { padding-bottom: 12px; }
+
+    /* Sizing */
+    .max-w-7xl { max-width: 1280px; }
+    .max-w-\[45\%\] { max-width: 45%; }
+    .min-w-0 { min-width: 0; }
+    .min-w-\[40px\] { min-width: 40px; }
+    .min-w-\[200px\] { min-width: 200px; }
+    .w-2 { width: 8px; }
+    .w-5 { width: 20px; }
+    .w-9 { width: 36px; }
+    .w-full { width: 100%; }
+    .h-1\.5 { height: 6px; }
+    .h-2 { height: 8px; }
+    .h-5 { height: 20px; }
+    .h-9 { height: 36px; }
+    .h-full { height: 100%; }
+    .h-\[265px\] { height: 265px; }
+    .h-\[310px\] { height: 310px; }
+    .max-h-\[600px\] { max-height: 600px; }
+
+    /* Borders & Radius */
+    .border { border: 1px solid var(--border); }
+    .border-t { border-top: 1px solid var(--card-border); }
+    .border-b { border-bottom: 1px solid var(--card-border); }
+    .border-b-2 { border-bottom: 2px solid transparent; }
+    .border-r { border-right: 1px solid var(--card-border); }
+    .border-collapse { border-collapse: collapse; }
+    .border-transparent { border-color: transparent; }
+    .border-\[var\(--border\)\] { border-color: var(--border); }
+    .border-\[var\(--card-border\)\] { border-color: var(--card-border); }
+    .border-\[var\(--primary\)\] { border-color: var(--primary); }
+    .border-\[var\(--success\)\] { border-color: var(--success); }
+    .border-\[var\(--error\)\] { border-color: var(--error); }
+    .last\:border-0:last-child { border-bottom: 0; }
+    .rounded { border-radius: 4px; }
+    .rounded-md { border-radius: 6px; }
+    .rounded-lg { border-radius: 8px; }
+    .rounded-xl { border-radius: 12px; }
+    .rounded-full { border-radius: 9999px; }
+
+    /* Colors */
+    .bg-transparent { background-color: transparent; }
+    .bg-\[var\(--background\)\] { background-color: var(--background); }
+    .bg-\[var\(--content\)\] { background-color: var(--content); }
+    .bg-\[var\(--card\)\] { background-color: var(--card); }
+    .bg-\[var\(--primary\)\] { background-color: var(--primary); }
+    .bg-\[var\(--secondary\)\] { background-color: var(--secondary); }
+    .bg-\[var\(--accent\)\] { background-color: var(--accent); }
+    .bg-\[var\(--success\)\] { background-color: var(--success); }
+    .bg-\[var\(--warning\)\] { background-color: var(--warning); }
+    .bg-\[var\(--error\)\] { background-color: var(--error); }
+
+    .text-\[var\(--foreground\)\] { color: var(--foreground); }
+    .text-\[var\(--background\)\] { color: var(--background); }
+    .text-\[var\(--muted-foreground\)\] { color: var(--muted-foreground); }
+    .text-\[var\(--code-foreground\)\] { color: var(--code-foreground); }
+    .text-\[var\(--primary\)\] { color: var(--primary); }
+    .text-\[var\(--primary-foreground\)\] { color: var(--primary-foreground); }
+    .text-\[var\(--secondary-foreground\)\] { color: var(--secondary-foreground); }
+    .text-\[var\(--link\)\] { color: var(--link); }
+    .text-\[var\(--success\)\] { color: var(--success); }
+    .text-\[var\(--warning\)\] { color: var(--warning); }
+    .text-\[var\(--error\)\] { color: var(--error); }
+    .text-\[var\(--chart-2\)\] { color: var(--chart-2); }
+    .accent-\[var\(--primary\)\] { accent-color: var(--primary); }
+
+    /* Typography */
+    .text-xs { font-size: 12px; }
+    .text-sm { font-size: 14px; }
+    .text-base { font-size: 15px; }
+    .text-2xl { font-size: 22px; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .italic { font-style: italic; }
+    .leading-tight { line-height: 1.25; }
+    .leading-snug { line-height: 1.375; }
+    .leading-relaxed { line-height: 1.65; }
+    .text-right { text-align: right; }
+    .text-left { text-align: left; }
+    .text-center { text-align: center; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .whitespace-nowrap { white-space: nowrap; }
+    .whitespace-pre-wrap { white-space: pre-wrap; }
+    .break-words { overflow-wrap: break-word; }
+    .break-all { word-break: break-all; }
+
+    /* Overflow & Interaction */
+    .overflow-hidden { overflow: hidden; }
+    .overflow-x-auto { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .overflow-y-auto { overflow-y: auto; -webkit-overflow-scrolling: touch; }
+    .select-none { user-select: none; -webkit-user-select: none; }
+    .cursor-pointer { cursor: pointer; }
+    .outline-none { outline: none; }
+    .transition { transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease; }
+    .transition-all { transition: all 0.25s ease; }
+    .duration-300 { transition-duration: 300ms; }
+    .opacity-65 { opacity: 0.65; }
+    .opacity-70 { opacity: 0.7; }
+    .hover\:opacity-90:hover { opacity: 0.9; }
+    .hover\:bg-\[var\(--accent\)\]:hover { background-color: var(--accent); }
+    .hover\:bg-\[var\(--content\)\]:hover { background-color: var(--content); }
+    .hover\:text-\[var\(--foreground\)\]:hover { color: var(--foreground); }
+    .disabled\:opacity-40:disabled { opacity: 0.4; }
+    .focus\:ring-1:focus { box-shadow: 0 0 0 1px var(--primary); }
+    .focus\:ring-\[var\(--primary\)\]:focus { box-shadow: 0 0 0 1px var(--primary); }
+
+    /* Bigger comfortable mobile tap targets */
+    @media (max-width: 639px) {
+      .mode-btn, #toggle-sidebar-btn, #theme-toggle-btn, #run-btn, #check-btn, #hint-btn {
+        min-height: 36px;
+      }
+      #console-input-field { font-size: 16px; } /* prevents iOS auto-zoom */
+    }
+
+    /* Responsive Breakpoints */
+    @media (min-width: 640px) {
+      .sm\:p-4 { padding: 16px; }
+      .sm\:p-5 { padding: 20px; }
+      .sm\:px-5 { padding-left: 20px; padding-right: 20px; }
+      .sm\:py-4 { padding-top: 16px; padding-bottom: 16px; }
+      .sm\:gap-4 { gap: 16px; }
+      .sm\:space-y-4 > * + * { margin-top: 16px; }
+      .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sm\:h-\[295px\] { height: 295px; }
+      .sm\:h-\[340px\] { height: 340px; }
+      .sm\:text-lg { font-size: 18px; }
+      .sm\:text-sm { font-size: 14px; }
+      .sm\:text-\[13px\] { font-size: 13px; }
+    }
+    @media (min-width: 1024px) {
+      .lg\:block { display: block !important; }
+      .lg\:hidden { display: none !important; }
+      .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .lg\:col-span-3 { grid-column: span 3 / span 3; }
+      .lg\:col-span-9 { grid-column: span 9 / span 9; }
+    }
+    @media (min-width: 1280px) {
+      .xl\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .xl\:col-span-7 { grid-column: span 7 / span 7; }
+      .xl\:col-span-5 { grid-column: span 5 / span 5; }
+    }
+
+    .code-font {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-variant-ligatures: none;
+      tab-size: 4;
+    }
+    /* Highlight overlay sync */
+    .editor-layer {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-variant-ligatures: none;
+      tab-size: 4;
+      line-height: 1.65;
+      letter-spacing: 0;
+      white-space: pre;
+      word-wrap: normal;
+      overflow-wrap: normal;
+      padding: 12px 14px;
+      margin: 0;
+      border: 0;
+    }
+    #code-input {
+      background: transparent;
+      color: transparent;
+      caret-color: var(--foreground);
+      resize: none;
+      outline: none;
+      overflow: auto;
+    }
+    #code-input::selection {
+      background: color-mix(in srgb, var(--primary) 28%, transparent);
+    }
+    #code-highlight {
+      pointer-events: none;
+      overflow: hidden;
+      color: var(--code-foreground);
+    }
+    .gutter-line {
+      line-height: 1.65;
+      padding: 0 10px 0 8px;
+      text-align: right;
+      user-select: none;
+    }
+    .gutter-error {
+      background: color-mix(in srgb, var(--error) 20%, transparent);
+      color: var(--error);
+      font-weight: 700;
+    }
+    /* Syntax tokens bound strictly to theme variables */
+    .tok-kw { color: var(--chart-1); font-weight: 600; }
+    .tok-bi { color: var(--chart-2); }
+    .tok-str { color: var(--success); }
+    .tok-num { color: var(--chart-3); }
+    .tok-fn { color: var(--link); font-weight: 600; }
+    .tok-com { color: var(--muted-foreground); font-style: italic; }
+    .tok-op { color: var(--foreground); }
+    .tok-bool { color: var(--chart-5); font-weight: 600; }
+    .tok-fbrace { color: var(--warning); font-weight: 600; }
+
+    /* Subtle custom scrollbars */
+    .thin-scroll::-webkit-scrollbar { width: 7px; height: 7px; }
+    .thin-scroll::-webkit-scrollbar-track { background: transparent; }
+    .thin-scroll::-webkit-scrollbar-thumb {
+      background: color-mix(in srgb, var(--muted-foreground) 32%, transparent);
+      border-radius: 999px;
+    }
+    .thin-scroll::-webkit-scrollbar-thumb:hover {
+      background: color-mix(in srgb, var(--muted-foreground) 52%, transparent);
+    }
+    .fade-in {
+      animation: fadeIn 0.2s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(3px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .pulse-soft {
+      animation: pulseSoft 1.8s ease-in-out infinite;
+    }
+    @keyframes pulseSoft {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.55; }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div id="app" class="max-w-7xl mx-auto px-3 sm:px-5 py-3 sm:py-4 space-y-3 sm:space-y-4 min-w-0">
+
+    <!-- Top Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl px-3.5 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <img src="./icon-192.png" alt="معلم بايثون" class="w-9 h-9 rounded-lg shrink-0" style="object-fit:cover;display:block;" />
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-base sm:text-lg font-bold leading-tight truncate">مُعلّم بايثون المباشر</h1>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--card-border)]">يعمل داخل المتصفح</span>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">اكتب، شغّل فورًا، وتعلّم من معلم يسألك ويوجهك خطوة بخطوة</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 flex-wrap">
+        <!-- Progress Pill -->
+        <div class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)] text-xs">
+          <span class="text-[var(--muted-foreground)]">التقدّم</span>
+          <span id="xp-badge" class="font-semibold text-[var(--foreground)] tabular-nums">0 XP</span>
+          <span class="text-[var(--muted-foreground)]">•</span>
+          <span id="progress-badge" class="font-semibold text-[var(--success)] tabular-nums">0/8</span>
+        </div>
+
+        <!-- Theme toggle -->
+        <button id="theme-toggle-btn" type="button" title="تبديل الوضع الليلي/النهاري" class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-90 transition">
+          نهاري
+        </button>
+
+        <!-- Mobile lessons toggle -->
+        <button id="toggle-sidebar-btn" type="button" class="lg:hidden px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-90 transition">
+          القائمة
+        </button>
+
+        <!-- Mode switcher -->
+        <div class="flex items-center rounded-lg bg-[var(--content)] border border-[var(--border)] p-0.5 overflow-x-auto whitespace-nowrap">
+          <button data-mode="learn" class="mode-btn px-2.5 py-1 rounded-md text-xs font-medium transition">الدروس والتحديات</button>
+          <button data-mode="free" class="mode-btn px-2.5 py-1 rounded-md text-xs font-medium transition">الوضع الحر</button>
+          <button data-mode="quiz" class="mode-btn px-2.5 py-1 rounded-md text-xs font-medium transition">اختبرني</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4 items-start min-w-0">
+
+      <!-- Sidebar (Lessons / Templates) -->
+      <aside id="sidebar-panel" class="hidden lg:block lg:col-span-3 bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden min-w-0">
+        <div class="px-3.5 py-2.5 border-b border-[var(--card-border)] flex items-center justify-between">
+          <h2 id="sidebar-title" class="text-sm font-bold">مسار التعلّم</h2>
+          <span id="sidebar-sub" class="text-xs text-[var(--muted-foreground)] tabular-nums">8 دروس</span>
+        </div>
+        <div class="px-3 pt-2.5">
+          <div class="w-full h-1.5 rounded-full bg-[var(--content)] overflow-hidden">
+            <div id="progress-bar" class="h-full rounded-full bg-[var(--success)] transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+        <nav id="sidebar-list" class="p-2 space-y-1 max-h-[600px] overflow-y-auto thin-scroll" aria-label="قائمة الدروس والقوالب"></nav>
+      </aside>
+
+      <!-- Main Workspace -->
+      <main class="lg:col-span-9 space-y-3 sm:space-y-4 min-w-0">
+
+        <!-- Standalone Quiz Mode View -->
+        <section id="quiz-mode-panel" class="hidden bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4 fade-in">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--card-border)] pb-3">
+            <div>
+              <h2 class="text-base font-bold">جلسة الأسئلة السريعة</h2>
+              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">أسئلة تفاعلية تختبر فهمك وتشرح لك سبب كل إجابة مباشرة</p>
+            </div>
+            <div class="flex items-center gap-2 text-xs">
+              <span class="px-2.5 py-1 rounded-full bg-[var(--content)] border border-[var(--card-border)] tabular-nums">
+                السؤال <span id="quiz-idx">1</span> / <span id="quiz-total">10</span>
+              </span>
+              <span class="px-2.5 py-1 rounded-full bg-[var(--content)] border border-[var(--card-border)] text-[var(--success)] font-semibold tabular-nums">
+                النقاط: <span id="quiz-score">0</span>
+              </span>
+            </div>
+          </div>
+          <div id="quiz-card-body" class="space-y-4"></div>
+        </section>
+
+        <!-- Editor & Tutor Workspace (learn & free modes) -->
+        <div id="workspace-panel" class="space-y-3 sm:space-y-4 min-w-0">
+
+          <!-- Active Lesson / Challenge Card -->
+          <section id="lesson-card" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-4 space-y-3 fade-in">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div class="space-y-1 min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span id="lesson-badge" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-[var(--accent)] text-[var(--foreground)] border border-[var(--card-border)]">الدرس 1</span>
+                  <span id="lesson-status-pill" class="text-xs px-2 py-0.5 rounded-full hidden"></span>
+                </div>
+                <h2 id="lesson-title" class="text-base sm:text-lg font-bold leading-snug"></h2>
+              </div>
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <button id="prev-lesson-btn" type="button" class="px-2.5 py-1 rounded-lg text-xs border border-[var(--border)] bg-[var(--content)] hover:bg-[var(--accent)] transition disabled:opacity-40">السابق</button>
+                <button id="next-lesson-btn" type="button" class="px-2.5 py-1 rounded-lg text-xs border border-[var(--border)] bg-[var(--content)] hover:bg-[var(--accent)] transition disabled:opacity-40">التالي</button>
+              </div>
+            </div>
+
+            <p id="lesson-explain" class="text-sm leading-relaxed text-[var(--foreground)]"></p>
+
+            <!-- Example Snippet Bar -->
+            <div id="lesson-example-box" class="rounded-lg bg-[var(--content)] border border-[var(--card-border)] p-2.5 flex flex-wrap items-center justify-between gap-2">
+              <div class="min-w-0 flex-1">
+                <div class="text-xs text-[var(--muted-foreground)] mb-1">مثال سريع</div>
+                <pre id="lesson-example-code" dir="ltr" class="code-font text-xs text-[var(--code-foreground)] overflow-x-auto m-0 leading-relaxed"></pre>
+              </div>
+              <button id="try-example-btn" type="button" class="shrink-0 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-90 transition">
+                جرّب المثال
+              </button>
+            </div>
+
+            <!-- Challenge Prompt -->
+            <div class="rounded-lg border border-[var(--border)] bg-[var(--content)] p-3 space-y-2.5">
+              <div class="flex items-start justify-between gap-2 flex-wrap">
+                <div class="space-y-1 flex-1 min-w-[200px]">
+                  <div class="text-xs font-bold text-[var(--primary)] flex items-center gap-1.5">
+                    <span>التحدي المباشر</span>
+                  </div>
+                  <p id="lesson-task" class="text-sm leading-relaxed font-medium"></p>
+                </div>
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <button id="hint-btn" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--accent)] transition">
+                    تلميح
+                  </button>
+                  <button id="solution-btn" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--accent)] transition">
+                    إظهار الحل
+                  </button>
+                  <button id="check-btn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition">
+                    تحقق من الحل
+                  </button>
+                </div>
+              </div>
+              <div id="hints-area" class="hidden space-y-1.5 pt-1 border-t border-[var(--card-border)]"></div>
+              <div id="check-result" class="hidden rounded-lg p-2.5 text-xs space-y-1.5 fade-in"></div>
+            </div>
+
+            <!-- Inline Mini Concept Question -->
+            <div id="lesson-mini-quiz" class="rounded-lg border border-[var(--card-border)] bg-[var(--background)] p-3 space-y-2"></div>
+          </section>
+
+          <!-- Free Mode Banner -->
+          <section id="free-banner" class="hidden bg-[var(--card)] border border-[var(--border)] rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-bold">الوضع الحر — مساحتك للتجربة</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">اكتب أي كود بايثون، وسيقوم المعلم المباشر بتحليله وطرح أسئلة عليك لتعميق فهمك</p>
+            </div>
+            <button id="free-ask-btn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition">
+              اسألني عن كودي
+            </button>
+          </section>
+
+          <!-- Code Editor + Live Console Split -->
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-3 sm:gap-4 min-w-0">
+
+            <!-- Editor Panel -->
+            <section class="xl:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden flex flex-col min-w-0">
+              <!-- Editor Toolbar -->
+              <div class="px-3 py-2 border-b border-[var(--card-border)] bg-[var(--content)] flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span dir="ltr" class="code-font text-xs font-semibold text-[var(--foreground)]">main.py</span>
+                  <span id="live-status-dot" class="inline-flex items-center gap-1 text-xs text-[var(--muted-foreground)]">
+                    <span class="w-2 h-2 rounded-full bg-[var(--success)]"></span>
+                    <span id="live-status-text">جاهز</span>
+                  </span>
+                </div>
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <label class="inline-flex items-center gap-1.5 text-xs text-[var(--muted-foreground)] cursor-pointer select-none px-1.5">
+                    <input id="autorun-toggle" type="checkbox" checked class="accent-[var(--primary)] rounded" />
+                    <span>تشغيل تلقائي</span>
+                  </label>
+                  <button id="font-dec-btn" type="button" title="تصغير الخط" class="px-1.5 py-1 rounded text-xs border border-[var(--card-border)] bg-[var(--card)] hover:bg-[var(--accent)] transition">A-</button>
+                  <button id="font-inc-btn" type="button" title="تكبير الخط" class="px-1.5 py-1 rounded text-xs border border-[var(--card-border)] bg-[var(--card)] hover:bg-[var(--accent)] transition">A+</button>
+                  <button id="copy-btn" type="button" class="px-2 py-1 rounded text-xs border border-[var(--card-border)] bg-[var(--card)] hover:bg-[var(--accent)] transition">نسخ</button>
+                  <button id="download-btn" type="button" class="px-2 py-1 rounded text-xs border border-[var(--card-border)] bg-[var(--card)] hover:bg-[var(--accent)] transition">حفظ .py</button>
+                  <button id="reset-btn" type="button" class="px-2 py-1 rounded text-xs border border-[var(--card-border)] bg-[var(--card)] hover:bg-[var(--accent)] transition">إعادة</button>
+                  <button id="run-btn" type="button" class="px-3 py-1 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition flex items-center gap-1">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
+                    <span>تشغيل</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Highlighted Editor Area (strictly LTR) -->
+              <div id="editor-wrapper" dir="ltr" class="relative flex h-[310px] sm:h-[340px] bg-[var(--background)] overflow-hidden">
+                <div id="line-numbers" class="code-font text-[var(--muted-foreground)] bg-[var(--content)] border-r border-[var(--card-border)] pt-[12px] pb-[12px] overflow-hidden select-none shrink-0 min-w-[40px]" style="font-size:13px;"></div>
+                <div class="relative flex-1 min-w-0 overflow-hidden">
+                  <pre id="code-highlight" aria-hidden="true" class="editor-layer absolute inset-0 w-full h-full" style="font-size:13px;"></pre>
+                  <textarea id="code-input" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="محرر كود بايثون"
+                    class="editor-layer absolute inset-0 w-full h-full" style="font-size:13px;"></textarea>
+                </div>
+              </div>
+
+              <!-- Editor Footer Shortcuts -->
+              <div class="px-3 py-1.5 border-t border-[var(--card-border)] bg-[var(--content)] flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span>السطر <span id="cursor-line" class="tabular-nums font-medium text-[var(--foreground)]">1</span>، العمود <span id="cursor-col" class="tabular-nums font-medium text-[var(--foreground)]">1</span></span>
+                </div>
+                <span dir="ltr" class="code-font text-xs">Ctrl+Enter: تشغيل • Tab: مسافة • Ctrl+/: تعليق</span>
+              </div>
+            </section>
+
+            <!-- Output Console Panel -->
+            <section class="xl:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden flex flex-col min-w-0">
+              <div class="px-3 py-2 border-b border-[var(--card-border)] bg-[var(--content)] flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-bold">المخرجات (Console)</span>
+                  <span id="exec-time" class="text-xs text-[var(--muted-foreground)] tabular-nums"></span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button id="stop-btn" type="button" class="hidden px-2 py-1 rounded text-xs font-medium border border-[var(--border)] text-[var(--error)] bg-[var(--card)] hover:bg-[var(--accent)] transition">إيقاف</button>
+                  <button id="clear-console-btn" type="button" class="px-2 py-1 rounded text-xs border border-[var(--card-border)] bg-[var(--card)] hover:bg-[var(--accent)] transition">مسح</button>
+                </div>
+              </div>
+
+              <div id="console-output" dir="ltr" class="code-font text-xs sm:text-[13px] leading-relaxed p-3 bg-[var(--background)] h-[265px] sm:h-[295px] overflow-y-auto thin-scroll whitespace-pre-wrap break-words space-y-0.5 text-[var(--code-foreground)]"></div>
+
+              <!-- Interactive input() bar -->
+              <form id="console-input-form" class="hidden px-3 py-2 border-t border-[var(--border)] bg-[var(--accent)] flex items-center gap-2">
+                <label id="console-input-label" for="console-input-field" class="text-xs font-medium text-[var(--foreground)] shrink-0 max-w-[45%] truncate">أدخل قيمة:</label>
+                <input id="console-input-field" type="text" autocomplete="off"
+                  class="flex-1 min-w-0 px-2.5 py-1 rounded-md text-xs bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] outline-none focus:ring-1 focus:ring-[var(--primary)]"
+                  placeholder="اكتب ثم اضغط Enter..." />
+                <button type="submit" class="px-2.5 py-1 rounded-md text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] shrink-0">إرسال</button>
+              </form>
+
+              <div id="console-footer" class="px-3 py-1.5 border-t border-[var(--card-border)] bg-[var(--content)] text-xs text-[var(--muted-foreground)] flex items-center justify-between gap-2">
+                <span id="console-hint">اضغط «تشغيل» أو Ctrl+Enter لرؤية النتيجة</span>
+              </div>
+            </section>
+          </div>
+
+          <!-- Live Tutor / Inspector Dock -->
+          <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden min-w-0">
+            <div class="px-3 border-b border-[var(--card-border)] bg-[var(--content)] flex items-center justify-between gap-2 flex-wrap">
+              <div class="flex items-center gap-1 overflow-x-auto whitespace-nowrap">
+                <button data-dock="tutor" class="dock-tab px-3 py-2.5 text-xs font-semibold border-b-2 transition">المعلم المباشر</button>
+                <button data-dock="vars" class="dock-tab px-3 py-2.5 text-xs font-semibold border-b-2 transition">
+                  المتغيرات <span id="vars-count" class="px-1.5 py-0.5 rounded-full bg-[var(--card)] border border-[var(--card-border)] tabular-nums mr-1">0</span>
+                </button>
+                <button data-dock="cheat" class="dock-tab px-3 py-2.5 text-xs font-semibold border-b-2 transition">مرجع سريع</button>
+              </div>
+              <button id="ask-me-btn" type="button" class="my-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-90 transition">
+                اسألني سؤالاً عن كودي
+              </button>
+            </div>
+
+            <div class="p-3.5 sm:p-4">
+              <!-- Tab: Live Tutor -->
+              <div id="dock-tutor" class="space-y-3">
+                <div id="tutor-feedback" class="space-y-2"></div>
+                <div id="dynamic-question-box" class="hidden rounded-xl border border-[var(--border)] bg-[var(--content)] p-3.5 space-y-2.5 fade-in"></div>
+              </div>
+
+              <!-- Tab: Live Variables Inspector -->
+              <div id="dock-vars" class="hidden">
+                <div id="vars-table-wrap" class="overflow-x-auto"></div>
+              </div>
+
+              <!-- Tab: Quick Reference -->
+              <div id="dock-cheat" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs">
+                <div class="rounded-lg bg-[var(--content)] border border-[var(--card-border)] p-2.5 space-y-1">
+                  <div class="font-bold">الطباعة والإدخال</div>
+                  <pre dir="ltr" class="code-font text-[var(--code-foreground)] m-0">print("مرحبًا", x)
+print(f"الاسم: {name}")
+age = int(input("عمرك؟ "))</pre>
+                </div>
+                <div class="rounded-lg bg-[var(--content)] border border-[var(--card-border)] p-2.5 space-y-1">
+                  <div class="font-bold">الشروط</div>
+                  <pre dir="ltr" class="code-font text-[var(--code-foreground)] m-0">if score >= 90:
+    print("ممتاز")
+elif score >= 60:
+    print("ناجح")
+else:
+    print("حاول مجددًا")</pre>
+                </div>
+                <div class="rounded-lg bg-[var(--content)] border border-[var(--card-border)] p-2.5 space-y-1">
+                  <div class="font-bold">الحلقات</div>
+                  <pre dir="ltr" class="code-font text-[var(--code-foreground)] m-0">for i in range(1, 6):
+    print(i)
+
+while n > 0:
+    n -= 1</pre>
+                </div>
+                <div class="rounded-lg bg-[var(--content)] border border-[var(--card-border)] p-2.5 space-y-1">
+                  <div class="font-bold">القوائم</div>
+                  <pre dir="ltr" class="code-font text-[var(--code-foreground)] m-0">nums = [1, 2, 3]
+nums.append(4)
+print(len(nums), sum(nums))
+evens = [x for x in nums if x%2==0]</pre>
+                </div>
+                <div class="rounded-lg bg-[var(--content)] border border-[var(--card-border)] p-2.5 space-y-1">
+                  <div class="font-bold">الدوال</div>
+                  <pre dir="ltr" class="code-font text-[var(--code-foreground)] m-0">def greet(name="صديقي"):
+    return f"أهلًا {name}"
+
+print(greet("سارة"))</pre>
+                </div>
+                <div class="rounded-lg bg-[var(--content)] border border-[var(--card-border)] p-2.5 space-y-1">
+                  <div class="font-bold">القواميس</div>
+                  <pre dir="ltr" class="code-font text-[var(--code-foreground)] m-0">user = {"name": "علي", "age": 20}
+user["city"] = "الخرطوم"
+for k, v in user.items():
+    print(k, v)</pre>
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+<script>
+"use strict";
+
+/* ============================================================================
+ * 1. LIGHTWEIGHT CLIENT-SIDE PYTHON INTERPRETER (NO EXTERNAL CDN REQUIRED)
+ * Supports: variables, assignments, tuple unpacking, f-strings, arithmetic,
+ * comparisons (chained), bool ops, if/elif/else, for/while/break/continue/pass,
+ * def/return/defaults/*args/lambda/recursion, list/tuple/set/dict & methods,
+ * list comprehensions, slicing, try/except, math & random modules, async input().
+ * ============================================================================ */
+
+class PyError extends Error {
+  constructor(type, message, line = 1) {
+    super(message);
+    this.pyType = type;
+    this.line = line;
+  }
+}
+
+class ReturnSignal { constructor(value) { this.value = value; } }
+class BreakSignal {}
+class ContinueSignal {}
+
+const PY_NONE = Object.freeze({ __pyNone: true });
+function isNone(v) { return v === null || v === undefined || v === PY_NONE; }
+function isDict(v) { return v && typeof v === 'object' && v.__pyDict === true; }
+function isTuple(v) { return v && typeof v === 'object' && v.__pyTuple === true; }
+function isSet(v) { return v && typeof v === 'object' && v.__pySet === true; }
+function isFunc(v) { return v && typeof v === 'object' && v.__pyFunc === true; }
+function isModule(v) { return v && typeof v === 'object' && v.__pyModule === true; }
+function isFloat(v) { return typeof v === 'number' && !Number.isInteger(v); }
+
+function makeDict(entries = []) {
+  const m = new Map();
+  for (const [k, v] of entries) m.set(keyNorm(k), [k, v]);
+  return { __pyDict: true, map: m };
+}
+function keyNorm(k) {
+  if (isNone(k)) return 'none:';
+  if (typeof k === 'boolean') return `num:${k ? 1 : 0}`;
+  if (typeof k === 'number') return `num:${k}`;
+  if (typeof k === 'string') return `str:${k}`;
+  if (isTuple(k)) return `tup:${k.items.map(keyNorm).join('\u0001')}`;
+  throw new PyError('TypeError', `unhashable type: '${pyTypeName(k)}'`);
+}
+function makeTuple(items) { return { __pyTuple: true, items }; }
+function makeSet(items = []) {
+  const m = new Map();
+  for (const x of items) m.set(keyNorm(x), x);
+  return { __pySet: true, map: m };
+}
+
+function pyTypeName(v) {
+  if (isNone(v)) return 'NoneType';
+  if (typeof v === 'boolean') return 'bool';
+  if (typeof v === 'number') return Number.isInteger(v) ? 'int' : 'float';
+  if (typeof v === 'string') return 'str';
+  if (Array.isArray(v)) return 'list';
+  if (isTuple(v)) return 'tuple';
+  if (isDict(v)) return 'dict';
+  if (isSet(v)) return 'set';
+  if (isFunc(v) || typeof v === 'function') return 'function';
+  if (isModule(v)) return 'module';
+  return typeof v;
+}
+
+function pyBool(v) {
+  if (isNone(v)) return false;
+  if (typeof v === 'boolean') return v;
+  if (typeof v === 'number') return v !== 0;
+  if (typeof v === 'string') return v.length > 0;
+  if (Array.isArray(v)) return v.length > 0;
+  if (isTuple(v)) return v.items.length > 0;
+  if (isDict(v)) return v.map.size > 0;
+  if (isSet(v)) return v.map.size > 0;
+  return true;
+}
+
+function pyRepr(v) {
+  if (isNone(v)) return 'None';
+  if (typeof v === 'boolean') return v ? 'True' : 'False';
+  if (typeof v === 'number') {
+    if (Number.isNaN(v)) return 'nan';
+    if (!Number.isFinite(v)) return v > 0 ? 'inf' : '-inf';
+    return String(v);
+  }
+  if (typeof v === 'string') {
+    const hasSingle = v.includes("'");
+    const hasDouble = v.includes('"');
+    if (hasSingle && !hasDouble) return `"${v.replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/\t/g, '\\t')}"`;
+    return `'${v.replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\n/g, '\\n').replace(/\t/g, '\\t')}'`;
+  }
+  if (Array.isArray(v)) return `[${v.map(pyRepr).join(', ')}]`;
+  if (isTuple(v)) {
+    if (v.items.length === 1) return `(${pyRepr(v.items[0])},)`;
+    return `(${v.items.map(pyRepr).join(', ')})`;
+  }
+  if (isDict(v)) {
+    const parts = [];
+    for (const [k, val] of v.map.values()) parts.push(`${pyRepr(k)}: ${pyRepr(val)}`);
+    return `{${parts.join(', ')}}`;
+  }
+  if (isSet(v)) {
+    if (v.map.size === 0) return 'set()';
+    return `{${Array.from(v.map.values()).map(pyRepr).join(', ')}}`;
+  }
+  if (isFunc(v)) return `<function ${v.name}>`;
+  if (isModule(v)) return `<module '${v.name}'>`;
+  return String(v);
+}
+
+function pyStr(v) {
+  if (typeof v === 'string') return v;
+  return pyRepr(v);
+}
+
+function pyEq(a, b) {
+  if (isNone(a) && isNone(b)) return true;
+  if (isNone(a) || isNone(b)) return false;
+  if ((typeof a === 'number' || typeof a === 'boolean') && (typeof b === 'number' || typeof b === 'boolean')) {
+    return Number(a) === Number(b);
+  }
+  if (typeof a === 'string' && typeof b === 'string') return a === b;
+  if (Array.isArray(a) && Array.isArray(b)) {
+    return a.length === b.length && a.every((x, i) => pyEq(x, b[i]));
+  }
+  if (isTuple(a) && isTuple(b)) {
+    return a.items.length === b.items.length && a.items.every((x, i) => pyEq(x, b.items[i]));
+  }
+  if (isDict(a) && isDict(b)) {
+    if (a.map.size !== b.map.size) return false;
+    for (const [nk, [, val]] of a.map.entries()) {
+      if (!b.map.has(nk)) return false;
+      if (!pyEq(val, b.map.get(nk)[1])) return false;
+    }
+    return true;
+  }
+  if (isSet(a) && isSet(b)) {
+    if (a.map.size !== b.map.size) return false;
+    for (const nk of a.map.keys()) if (!b.map.has(nk)) return false;
+    return true;
+  }
+  return a === b;
+}
+
+function pyCompare(a, b, op, line) {
+  if (op === '==') return pyEq(a, b);
+  if (op === '!=') return !pyEq(a, b);
+  if (op === 'is') return (isNone(a) && isNone(b)) || a === b;
+  if (op === 'is not') return !((isNone(a) && isNone(b)) || a === b);
+  if (op === 'in' || op === 'not in') {
+    let found = false;
+    if (typeof b === 'string') {
+      if (typeof a !== 'string') throw new PyError('TypeError', `'in <string>' requires string as left operand`, line);
+      found = b.includes(a);
+    } else if (Array.isArray(b)) {
+      found = b.some(x => pyEq(x, a));
+    } else if (isTuple(b)) {
+      found = b.items.some(x => pyEq(x, a));
+    } else if (isDict(b)) {
+      found = b.map.has(keyNorm(a));
+    } else if (isSet(b)) {
+      found = b.map.has(keyNorm(a));
+    } else {
+      throw new PyError('TypeError', `argument of type '${pyTypeName(b)}' is not iterable`, line);
+    }
+    return op === 'in' ? found : !found;
+  }
+  // Ordering
+  const cmp = (x, y) => {
+    if ((typeof x === 'number' || typeof x === 'boolean') && (typeof y === 'number' || typeof y === 'boolean')) {
+      return Number(x) < Number(y) ? -1 : Number(x) > Number(y) ? 1 : 0;
+    }
+    if (typeof x === 'string' && typeof y === 'string') return x < y ? -1 : x > y ? 1 : 0;
+    if (Array.isArray(x) && Array.isArray(y)) {
+      const m = Math.min(x.length, y.length);
+      for (let i = 0; i < m; i++) { const c = cmp(x[i], y[i]); if (c !== 0) return c; }
+      return x.length < y.length ? -1 : x.length > y.length ? 1 : 0;
+    }
+    throw new PyError('TypeError', `'${op}' not supported between instances of '${pyTypeName(x)}' and '${pyTypeName(y)}'`, line);
+  };
+  const c = cmp(a, b);
+  if (op === '<') return c < 0;
+  if (op === '<=') return c <= 0;
+  if (op === '>') return c > 0;
+  if (op === '>=') return c >= 0;
+  return false;
+}
+
+function pyIterable(v, line) {
+  if (Array.isArray(v)) return v;
+  if (isTuple(v)) return v.items;
+  if (typeof v === 'string') return Array.from(v);
+  if (isDict(v)) return Array.from(v.map.values()).map(([k]) => k);
+  if (isSet(v)) return Array.from(v.map.values());
+  throw new PyError('TypeError', `'${pyTypeName(v)}' object is not iterable`, line);
+}
+
+function pyFormatValue(val, spec) {
+  if (!spec) return pyStr(val);
+  const fMatch = spec.match(/^([<>^])?(\d+)?(?:\.(\d+))?([fdi%])?$/);
+  if (!fMatch) return pyStr(val);
+  const [, align, widthStr, precStr, kind] = fMatch;
+  let out;
+  if (kind === 'f' && typeof val === 'number') {
+    const prec = precStr !== undefined ? Number(precStr) : 6;
+    out = val.toFixed(prec);
+  } else if (kind === '%' && typeof val === 'number') {
+    const prec = precStr !== undefined ? Number(precStr) : 6;
+    out = (val * 100).toFixed(prec) + '%';
+  } else if ((kind === 'd' || kind === 'i') && typeof val === 'number') {
+    out = String(Math.trunc(val));
+  } else {
+    out = pyStr(val);
+  }
+  const width = widthStr ? Number(widthStr) : 0;
+  if (out.length < width) {
+    const pad = width - out.length;
+    if (align === '>') out = ' '.repeat(pad) + out;
+    else if (align === '^') out = ' '.repeat(Math.floor(pad / 2)) + out + ' '.repeat(Math.ceil(pad / 2));
+    else if (align === '<') out = out + ' '.repeat(pad);
+    else out = (typeof val === 'number' ? ' '.repeat(pad) + out : out + ' '.repeat(pad));
+  }
+  return out;
+}
+
+const PY_KEYWORDS = new Set([
+  'False', 'None', 'True', 'and', 'as', 'assert', 'break', 'class', 'continue',
+  'def', 'del', 'elif', 'else', 'except', 'finally', 'for', 'from', 'global',
+  'if', 'import', 'in', 'is', 'lambda', 'not', 'or', 'pass', 'raise', 'return',
+  'try', 'while', 'with', 'yield'
+]);
+
+function readStringLiteral(src, start, line) {
+  let i = start;
+  let prefix = '';
+  while (i < src.length && /[rRbBfFuU]/.test(src[i]) && prefix.length < 2) {
+    prefix += src[i].toLowerCase();
+    i++;
+  }
+  const quote = src[i];
+  const isTriple = src.slice(i, i + 3) === quote.repeat(3);
+  const delim = isTriple ? quote.repeat(3) : quote;
+  i += delim.length;
+  const isRaw = prefix.includes('r');
+  const isF = prefix.includes('f');
+  let out = '';
+  let curLine = line;
+  while (i < src.length) {
+    if (src.slice(i, i + delim.length) === delim) {
+      return { value: out, end: i + delim.length, isF, line: curLine };
+    }
+    const ch = src[i];
+    if (ch === '\n') {
+      if (!isTriple) throw new PyError('SyntaxError', 'unterminated string literal', curLine);
+      out += ch; curLine++; i++; continue;
+    }
+    if (ch === '\\' && !isRaw && i + 1 < src.length) {
+      const nxt = src[i + 1];
+      if (nxt === 'n') out += '\n';
+      else if (nxt === 't') out += '\t';
+      else if (nxt === 'r') out += '\r';
+      else if (nxt === '\\') out += '\\';
+      else if (nxt === '"') out += '"';
+      else if (nxt === "'") out += "'";
+      else if (nxt === '\n') { curLine++; }
+      else out += '\\' + nxt;
+      i += 2;
+      continue;
+    }
+    out += ch;
+    i++;
+  }
+  throw new PyError('SyntaxError', 'unterminated string literal', line);
+}
+
+function tokenize(code) {
+  const src = code.replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+  const tokens = [];
+  const indents = [0];
+  let i = 0;
+  let line = 1;
+  let parenDepth = 0;
+  let atLineStart = true;
+
+  const isIdentStart = c => /[A-Za-z_\u0600-\u06FF]/.test(c);
+  const isIdentPart = c => /[A-Za-z0-9_\u0600-\u06FF]/.test(c);
+
+  while (i < src.length) {
+    if (atLineStart && parenDepth === 0) {
+      let col = 0;
+      let j = i;
+      while (j < src.length && (src[j] === ' ' || src[j] === '\t')) {
+        col += src[j] === '\t' ? (4 - (col % 4)) : 1;
+        j++;
+      }
+      if (j < src.length && (src[j] === '\n' || src[j] === '#')) {
+        if (src[j] === '#') while (j < src.length && src[j] !== '\n') j++;
+        if (j < src.length && src[j] === '\n') { j++; line++; }
+        i = j;
+        continue;
+      }
+      if (j >= src.length) { i = j; break; }
+      const top = indents[indents.length - 1];
+      if (col > top) {
+        indents.push(col);
+        tokens.push({ type: 'INDENT', value: col, line });
+      } else if (col < top) {
+        while (indents.length > 1 && indents[indents.length - 1] > col) {
+          indents.pop();
+          tokens.push({ type: 'DEDENT', value: col, line });
+        }
+        if (indents[indents.length - 1] !== col) {
+          throw new PyError('IndentationError', 'unindent does not match any outer indentation level', line);
+        }
+      }
+      i = j;
+      atLineStart = false;
+    }
+
+    const ch = src[i];
+    if (ch === ' ' || ch === '\t') { i++; continue; }
+    if (ch === '\\' && src[i + 1] === '\n') { i += 2; line++; continue; }
+    if (ch === '#') {
+      while (i < src.length && src[i] !== '\n') i++;
+      continue;
+    }
+    if (ch === '\n') {
+      if (parenDepth === 0) {
+        if (tokens.length > 0 && tokens[tokens.length - 1].type !== 'NEWLINE') {
+          tokens.push({ type: 'NEWLINE', value: '\n', line });
+        }
+        atLineStart = true;
+      }
+      line++; i++; continue;
+    }
+
+    // String with optional prefix
+    if ((ch === '"' || ch === "'") ||
+        (/[rRbBfFuU]/.test(ch) && (src[i + 1] === '"' || src[i + 1] === "'")) ||
+        (/[rRbBfFuU]{2}/.test(src.slice(i, i + 2)) && (src[i + 2] === '"' || src[i + 2] === "'"))) {
+      const str = readStringLiteral(src, i, line);
+      tokens.push({ type: str.isF ? 'FSTRING' : 'STRING', value: str.value, line });
+      line = str.line;
+      i = str.end;
+      continue;
+    }
+
+    // Number
+    if (/[0-9]/.test(ch) || (ch === '.' && /[0-9]/.test(src[i + 1] || ''))) {
+      let j = i;
+      let isHex = false, isBin = false;
+      if (src[j] === '0' && (src[j + 1] === 'x' || src[j + 1] === 'X')) {
+        isHex = true; j += 2;
+        while (j < src.length && /[0-9a-fA-F_]/.test(src[j])) j++;
+      } else if (src[j] === '0' && (src[j + 1] === 'b' || src[j + 1] === 'B')) {
+        isBin = true; j += 2;
+        while (j < src.length && /[01_]/.test(src[j])) j++;
+      } else {
+        while (j < src.length && /[0-9_]/.test(src[j])) j++;
+        if (src[j] === '.' && src[j + 1] !== '.') {
+          j++;
+          while (j < src.length && /[0-9_]/.test(src[j])) j++;
+        }
+        if ((src[j] === 'e' || src[j] === 'E') && /[0-9+-]/.test(src[j + 1] || '')) {
+          j++;
+          if (src[j] === '+' || src[j] === '-') j++;
+          while (j < src.length && /[0-9_]/.test(src[j])) j++;
+        }
+      }
+      const raw = src.slice(i, j).replace(/_/g, '');
+      const val = isHex ? parseInt(raw, 16) : isBin ? parseInt(raw.slice(2), 2) : Number(raw);
+      tokens.push({ type: 'NUMBER', value: val, line });
+      i = j;
+      continue;
+    }
+
+    // Identifier / Keyword
+    if (isIdentStart(ch)) {
+      let j = i;
+      while (j < src.length && isIdentPart(src[j])) j++;
+      const word = src.slice(i, j);
+      if (PY_KEYWORDS.has(word)) tokens.push({ type: 'KW', value: word, line });
+      else tokens.push({ type: 'NAME', value: word, line });
+      i = j;
+      continue;
+    }
+
+    // Multi-char operators
+    const three = src.slice(i, i + 3);
+    if (three === '**=' || three === '//=') {
+      tokens.push({ type: 'OP', value: three, line }); i += 3; continue;
+    }
+    const two = src.slice(i, i + 2);
+    if (['==', '!=', '<=', '>=', '**', '//', '+=', '-=', '*=', '/=', '%=', '->', ':='].includes(two)) {
+      tokens.push({ type: 'OP', value: two, line }); i += 2; continue;
+    }
+
+    // Single-char punctuation/operators
+    if ('+-*/%()[]{}:,.;=<>&|^~@'.includes(ch)) {
+      if (ch === '(' || ch === '[' || ch === '{') parenDepth++;
+      if (ch === ')' || ch === ']' || ch === '}') parenDepth = Math.max(0, parenDepth - 1);
+      tokens.push({ type: 'OP', value: ch, line });
+      i++; continue;
+    }
+
+    throw new PyError('SyntaxError', `unexpected character '${ch}'`, line);
+  }
+
+  if (tokens.length > 0 && tokens[tokens.length - 1].type !== 'NEWLINE') {
+    tokens.push({ type: 'NEWLINE', value: '\n', line });
+  }
+  while (indents.length > 1) {
+    indents.pop();
+    tokens.push({ type: 'DEDENT', value: 0, line });
+  }
+  tokens.push({ type: 'EOF', value: '', line });
+  return tokens;
+}
+
+class Parser {
+  constructor(tokens) {
+    this.tokens = tokens;
+    this.pos = 0;
+  }
+  peek(offset = 0) {
+    return this.tokens[this.pos + offset] || { type: 'EOF', value: '', line: this.lastLine() };
+  }
+  lastLine() {
+    return this.tokens.length ? this.tokens[this.tokens.length - 1].line : 1;
+  }
+  next() { return this.tokens[this.pos++]; }
+  match(type, value) {
+    const t = this.peek();
+    if (t.type === type && (value === undefined || t.value === value)) {
+      this.pos++; return t;
+    }
+    return null;
+  }
+  expect(type, value, msg) {
+    const t = this.peek();
+    if (t.type === type && (value === undefined || t.value === value)) {
+      this.pos++; return t;
+    }
+    throw new PyError('SyntaxError', msg || `expected '${value || type}', got '${t.value || t.type}'`, t.line);
+  }
+  skipNewlines() {
+    while (this.peek().type === 'NEWLINE') this.pos++;
+  }
+
+  parseProgram() {
+    const body = [];
+    this.skipNewlines();
+    while (this.peek().type !== 'EOF') {
+      body.push(...this.parseStmt());
+      this.skipNewlines();
+    }
+    return body;
+  }
+
+  parseBlock() {
+    const line = this.peek().line;
+    if (this.peek().type === 'NEWLINE') {
+      this.next();
+      this.skipNewlines();
+      if (this.peek().type !== 'INDENT') {
+        throw new PyError('IndentationError', 'expected an indented block', this.peek().line || line);
+      }
+      this.next();
+      const body = [];
+      this.skipNewlines();
+      while (this.peek().type !== 'DEDENT' && this.peek().type !== 'EOF') {
+        body.push(...this.parseStmt());
+        this.skipNewlines();
+      }
+      if (this.peek().type === 'DEDENT') this.next();
+      return body;
+    }
+    // Single-line suite
+    return this.parseSimpleStmts();
+  }
+
+  parseStmt() {
+    const t = this.peek();
+    if (t.type === 'KW') {
+      if (t.value === 'if') return [this.parseIf()];
+      if (t.value === 'for') return [this.parseFor()];
+      if (t.value === 'while') return [this.parseWhile()];
+      if (t.value === 'def') return [this.parseDef()];
+      if (t.value === 'try') return [this.parseTry()];
+    }
+    const stmts = this.parseSimpleStmts();
+    return stmts;
+  }
+
+  parseSimpleStmts() {
+    const stmts = [];
+    stmts.push(this.parseSmallStmt());
+    while (this.match('OP', ';')) {
+      if (this.peek().type === 'NEWLINE' || this.peek().type === 'EOF') break;
+      stmts.push(this.parseSmallStmt());
+    }
+    if (this.peek().type === 'NEWLINE') this.next();
+    return stmts;
+  }
+
+  parseSmallStmt() {
+    const t = this.peek();
+    if (t.type === 'KW') {
+      if (t.value === 'pass') { this.next(); return { type: 'Pass', line: t.line }; }
+      if (t.value === 'break') { this.next(); return { type: 'Break', line: t.line }; }
+      if (t.value === 'continue') { this.next(); return { type: 'Continue', line: t.line }; }
+      if (t.value === 'return') {
+        this.next();
+        if (this.peek().type === 'NEWLINE' || this.peek().type === 'EOF' || this.peek().value === ';') {
+          return { type: 'Return', value: null, line: t.line };
+        }
+        return { type: 'Return', value: this.parseExprOrTuple(), line: t.line };
+      }
+      if (t.value === 'global') {
+        this.next();
+        const names = [this.expect('NAME').value];
+        while (this.match('OP', ',')) names.push(this.expect('NAME').value);
+        return { type: 'Global', names, line: t.line };
+      }
+      if (t.value === 'del') {
+        this.next();
+        const target = this.parsePostfix();
+        return { type: 'Del', target, line: t.line };
+      }
+      if (t.value === 'import') {
+        this.next();
+        const items = [];
+        do {
+          const mod = this.expect('NAME').value;
+          const alias = this.match('KW', 'as') ? this.expect('NAME').value : mod;
+          items.push({ mod, alias });
+        } while (this.match('OP', ','));
+        return { type: 'Import', items, line: t.line };
+      }
+      if (t.value === 'from') {
+        this.next();
+        const mod = this.expect('NAME').value;
+        this.expect('KW', 'import');
+        const names = [];
+        if (this.match('OP', '*')) {
+          names.push({ name: '*', alias: '*' });
+        } else {
+          do {
+            const name = this.expect('NAME').value;
+            const alias = this.match('KW', 'as') ? this.expect('NAME').value : name;
+            names.push({ name, alias });
+          } while (this.match('OP', ','));
+        }
+        return { type: 'FromImport', mod, names, line: t.line };
+      }
+      if (t.value === 'raise') {
+        this.next();
+        const val = (this.peek().type !== 'NEWLINE' && this.peek().type !== 'EOF') ? this.parseExpr() : null;
+        return { type: 'Raise', value: val, line: t.line };
+      }
+    }
+
+    const expr = this.parseExprOrTuple();
+    const nxt = this.peek();
+    if (nxt.type === 'OP' && nxt.value === '=') {
+      const targets = [expr];
+      while (this.match('OP', '=')) {
+        targets.push(this.parseExprOrTuple());
+      }
+      const value = targets.pop();
+      return { type: 'Assign', targets, value, line: t.line };
+    }
+    if (nxt.type === 'OP' && ['+=', '-=', '*=', '/=', '//=', '%=', '**='].includes(nxt.value)) {
+      const op = this.next().value.slice(0, -1);
+      const value = this.parseExprOrTuple();
+      return { type: 'AugAssign', target: expr, op, value, line: t.line };
+    }
+    return { type: 'ExprStmt', expr, line: t.line };
+  }
+
+  parseIf() {
+    const line = this.expect('KW', 'if').line;
+    const cond = this.parseExpr();
+    this.expect('OP', ':', "expected ':' after if condition");
+    const body = this.parseBlock();
+    const elifs = [];
+    this.skipNewlines();
+    while (this.match('KW', 'elif')) {
+      const eLine = this.peek(-1).line;
+      const eCond = this.parseExpr();
+      this.expect('OP', ':', "expected ':' after elif condition");
+      elifs.push({ cond: eCond, body: this.parseBlock(), line: eLine });
+      this.skipNewlines();
+    }
+    let elseBody = [];
+    if (this.match('KW', 'else')) {
+      this.expect('OP', ':', "expected ':' after else");
+      elseBody = this.parseBlock();
+    }
+    return { type: 'If', cond, body, elifs, elseBody, line };
+  }
+
+  parseFor() {
+    const line = this.expect('KW', 'for').line;
+    const target = this.parseTargetExpr();
+    this.expect('KW', 'in', "expected 'in' in for loop");
+    const iter = this.parseExprOrTuple();
+    this.expect('OP', ':', "expected ':' after for header");
+    const body = this.parseBlock();
+    let elseBody = [];
+    this.skipNewlines();
+    if (this.match('KW', 'else')) {
+      this.expect('OP', ':', "expected ':' after else");
+      elseBody = this.parseBlock();
+    }
+    return { type: 'For', target, iter, body, elseBody, line };
+  }
+
+  parseTargetExpr() {
+    const first = this.parsePostfix();
+    if (this.peek().type === 'OP' && this.peek().value === ',') {
+      const items = [first];
+      while (this.match('OP', ',')) {
+        if (this.peek().type === 'KW' && this.peek().value === 'in') break;
+        items.push(this.parsePostfix());
+      }
+      return { type: 'Tuple', items, line: first.line };
+    }
+    return first;
+  }
+
+  parseWhile() {
+    const line = this.expect('KW', 'while').line;
+    const cond = this.parseExpr();
+    this.expect('OP', ':', "expected ':' after while condition");
+    const body = this.parseBlock();
+    let elseBody = [];
+    this.skipNewlines();
+    if (this.match('KW', 'else')) {
+      this.expect('OP', ':', "expected ':' after else");
+      elseBody = this.parseBlock();
+    }
+    return { type: 'While', cond, body, elseBody, line };
+  }
+
+  parseDef() {
+    const line = this.expect('KW', 'def').line;
+    const name = this.expect('NAME', undefined, 'expected function name').value;
+    this.expect('OP', '(');
+    const params = [];
+    while (!(this.peek().type === 'OP' && this.peek().value === ')')) {
+      if (this.match('OP', '**')) {
+        params.push({ name: this.expect('NAME').value, kind: 'kwargs' });
+      } else if (this.match('OP', '*')) {
+        params.push({ name: this.expect('NAME').value, kind: 'args' });
+      } else {
+        const pName = this.expect('NAME').value;
+        let defVal = null;
+        if (this.match('OP', ':')) this.parseExpr(); // ignore type annotation
+        if (this.match('OP', '=')) defVal = this.parseExpr();
+        params.push({ name: pName, kind: 'normal', default: defVal });
+      }
+      if (!this.match('OP', ',')) break;
+    }
+    this.expect('OP', ')');
+    if (this.match('OP', '->')) this.parseExpr(); // ignore return annotation
+    this.expect('OP', ':', "expected ':' after function definition");
+    const body = this.parseBlock();
+    return { type: 'Def', name, params, body, line };
+  }
+
+  parseTry() {
+    const line = this.expect('KW', 'try').line;
+    this.expect('OP', ':');
+    const body = this.parseBlock();
+    const handlers = [];
+    this.skipNewlines();
+    while (this.match('KW', 'except')) {
+      let excType = null, excName = null;
+      if (!(this.peek().type === 'OP' && this.peek().value === ':')) {
+        excType = this.expect('NAME').value;
+        if (this.match('KW', 'as')) excName = this.expect('NAME').value;
+      }
+      this.expect('OP', ':');
+      handlers.push({ excType, excName, body: this.parseBlock() });
+      this.skipNewlines();
+    }
+    return { type: 'Try', body, handlers, line };
+  }
+
+  parseExprOrTuple() {
+    const first = this.parseExpr();
+    if (this.peek().type === 'OP' && this.peek().value === ',') {
+      const items = [first];
+      while (this.match('OP', ',')) {
+        const p = this.peek();
+        if (['NEWLINE', 'EOF'].includes(p.type) || ['=', '+=', '-=', '*=', '/=', '//=', '%=', '**=', ';', ':', ')'].includes(p.value)) break;
+        items.push(this.parseExpr());
+      }
+      return { type: 'Tuple', items, line: first.line };
+    }
+    return first;
+  }
+
+  parseExpr() {
+    if (this.peek().type === 'KW' && this.peek().value === 'lambda') {
+      return this.parseLambda();
+    }
+    const expr = this.parseOr();
+    if (this.match('KW', 'if')) {
+      const cond = this.parseOr();
+      this.expect('KW', 'else', "expected 'else' in conditional expression");
+      const alt = this.parseExpr();
+      return { type: 'IfExp', body: expr, cond, alt, line: expr.line };
+    }
+    return expr;
+  }
+
+  parseLambda() {
+    const line = this.expect('KW', 'lambda').line;
+    const params = [];
+    if (!(this.peek().type === 'OP' && this.peek().value === ':')) {
+      do {
+        const pName = this.expect('NAME').value;
+        const defVal = this.match('OP', '=') ? this.parseExpr() : null;
+        params.push({ name: pName, kind: 'normal', default: defVal });
+      } while (this.match('OP', ','));
+    }
+    this.expect('OP', ':');
+    const body = this.parseExpr();
+    return { type: 'Lambda', params, body, line };
+  }
+
+  parseOr() {
+    let left = this.parseAnd();
+    while (this.match('KW', 'or')) {
+      left = { type: 'BoolOp', op: 'or', left, right: this.parseAnd(), line: left.line };
+    }
+    return left;
+  }
+  parseAnd() {
+    let left = this.parseNot();
+    while (this.match('KW', 'and')) {
+      left = { type: 'BoolOp', op: 'and', left, right: this.parseNot(), line: left.line };
+    }
+    return left;
+  }
+  parseNot() {
+    if (this.peek().type === 'KW' && this.peek().value === 'not') {
+      const t = this.next();
+      return { type: 'UnaryOp', op: 'not', operand: this.parseNot(), line: t.line };
+    }
+    return this.parseCompare();
+  }
+  parseCompare() {
+    let left = this.parseAdd();
+    const ops = [];
+    const rights = [];
+    while (true) {
+      const t = this.peek();
+      let op = null;
+      if (t.type === 'OP' && ['==', '!=', '<', '<=', '>', '>='].includes(t.value)) {
+        op = this.next().value;
+      } else if (t.type === 'KW' && t.value === 'in') {
+        this.next(); op = 'in';
+      } else if (t.type === 'KW' && t.value === 'not' && this.peek(1).type === 'KW' && this.peek(1).value === 'in') {
+        this.next(); this.next(); op = 'not in';
+      } else if (t.type === 'KW' && t.value === 'is') {
+        this.next();
+        if (this.match('KW', 'not')) op = 'is not';
+        else op = 'is';
+      }
+      if (!op) break;
+      ops.push(op);
+      rights.push(this.parseAdd());
+    }
+    if (ops.length === 0) return left;
+    return { type: 'Compare', left, ops, rights, line: left.line };
+  }
+  parseAdd() {
+    let left = this.parseMul();
+    while (this.peek().type === 'OP' && (this.peek().value === '+' || this.peek().value === '-')) {
+      const op = this.next().value;
+      left = { type: 'BinOp', op, left, right: this.parseMul(), line: left.line };
+    }
+    return left;
+  }
+  parseMul() {
+    let left = this.parseUnary();
+    while (this.peek().type === 'OP' && ['*', '/', '//', '%'].includes(this.peek().value)) {
+      const op = this.next().value;
+      left = { type: 'BinOp', op, left, right: this.parseUnary(), line: left.line };
+    }
+    return left;
+  }
+  parseUnary() {
+    const t = this.peek();
+    if (t.type === 'OP' && (t.value === '-' || t.value === '+')) {
+      this.next();
+      return { type: 'UnaryOp', op: t.value, operand: this.parseUnary(), line: t.line };
+    }
+    return this.parsePow();
+  }
+  parsePow() {
+    let left = this.parsePostfix();
+    if (this.match('OP', '**')) {
+      left = { type: 'BinOp', op: '**', left, right: this.parseUnary(), line: left.line };
+    }
+    return left;
+  }
+  parsePostfix() {
+    let node = this.parsePrimary();
+    while (true) {
+      if (this.match('OP', '(')) {
+        const args = [];
+        const kwargs = [];
+        while (!(this.peek().type === 'OP' && this.peek().value === ')')) {
+          if (this.match('OP', '**')) {
+            kwargs.push({ star: true, value: this.parseExpr() });
+          } else if (this.match('OP', '*')) {
+            args.push({ star: true, value: this.parseExpr() });
+          } else if (this.peek().type === 'NAME' && this.peek(1).type === 'OP' && this.peek(1).value === '=') {
+            const key = this.next().value;
+            this.next();
+            kwargs.push({ key, value: this.parseExpr() });
+          } else {
+            args.push({ star: false, value: this.parseExpr() });
+          }
+          if (!this.match('OP', ',')) break;
+        }
+        this.expect('OP', ')', "unclosed '('");
+        node = { type: 'Call', func: node, args, kwargs, line: node.line };
+      } else if (this.match('OP', '.')) {
+        const attr = this.expect('NAME', undefined, 'expected attribute name after dot').value;
+        node = { type: 'Attr', obj: node, attr, line: node.line };
+      } else if (this.match('OP', '[')) {
+        let start = null, stop = null, step = null, isSlice = false;
+        if (!(this.peek().type === 'OP' && this.peek().value === ':')) {
+          start = this.parseExpr();
+        }
+        if (this.match('OP', ':')) {
+          isSlice = true;
+          if (!(this.peek().type === 'OP' && (this.peek().value === ':' || this.peek().value === ']'))) {
+            stop = this.parseExpr();
+          }
+          if (this.match('OP', ':')) {
+            if (!(this.peek().type === 'OP' && this.peek().value === ']')) {
+              step = this.parseExpr();
+            }
+          }
+        }
+        this.expect('OP', ']', "unclosed '['");
+        if (isSlice) node = { type: 'Slice', obj: node, start, stop, step, line: node.line };
+        else node = { type: 'Subscript', obj: node, index: start, line: node.line };
+      } else {
+        break;
+      }
+    }
+    return node;
+  }
+
+  parsePrimary() {
+    const t = this.peek();
+    if (t.type === 'NUMBER') { this.next(); return { type: 'Num', value: t.value, line: t.line }; }
+    if (t.type === 'STRING') { this.next(); return { type: 'Str', value: t.value, line: t.line }; }
+    if (t.type === 'FSTRING') { this.next(); return { type: 'FStr', value: t.value, line: t.line }; }
+    if (t.type === 'NAME') { this.next(); return { type: 'Name', name: t.value, line: t.line }; }
+    if (t.type === 'KW') {
+      if (t.value === 'True') { this.next(); return { type: 'Bool', value: true, line: t.line }; }
+      if (t.value === 'False') { this.next(); return { type: 'Bool', value: false, line: t.line }; }
+      if (t.value === 'None') { this.next(); return { type: 'None', line: t.line }; }
+    }
+    if (this.match('OP', '(')) {
+      if (this.match('OP', ')')) return { type: 'Tuple', items: [], line: t.line };
+      const first = this.parseExpr();
+      if (this.match('OP', ',')) {
+        const items = [first];
+        while (!(this.peek().type === 'OP' && this.peek().value === ')')) {
+          items.push(this.parseExpr());
+          if (!this.match('OP', ',')) break;
+        }
+        this.expect('OP', ')', "unclosed '('");
+        return { type: 'Tuple', items, line: t.line };
+      }
+      this.expect('OP', ')', "unclosed '('");
+      return first;
+    }
+    if (this.match('OP', '[')) {
+      if (this.match('OP', ']')) return { type: 'List', items: [], line: t.line };
+      const first = this.parseExpr();
+      // List comprehension
+      if (this.match('KW', 'for')) {
+        const target = this.parseTargetExpr();
+        this.expect('KW', 'in');
+        const iter = this.parseOr();
+        let cond = null;
+        if (this.match('KW', 'if')) cond = this.parseExpr();
+        this.expect('OP', ']', "unclosed '['");
+        return { type: 'ListComp', expr: first, target, iter, cond, line: t.line };
+      }
+      const items = [first];
+      while (this.match('OP', ',')) {
+        if (this.peek().type === 'OP' && this.peek().value === ']') break;
+        items.push(this.parseExpr());
+      }
+      this.expect('OP', ']', "unclosed '['");
+      return { type: 'List', items, line: t.line };
+    }
+    if (this.match('OP', '{')) {
+      if (this.match('OP', '}')) return { type: 'Dict', pairs: [], line: t.line };
+      const first = this.parseExpr();
+      if (this.match('OP', ':')) {
+        const firstVal = this.parseExpr();
+        const pairs = [[first, firstVal]];
+        while (this.match('OP', ',')) {
+          if (this.peek().type === 'OP' && this.peek().value === '}') break;
+          const k = this.parseExpr();
+          this.expect('OP', ':');
+          const v = this.parseExpr();
+          pairs.push([k, v]);
+        }
+        this.expect('OP', '}', "unclosed '{'");
+        return { type: 'Dict', pairs, line: t.line };
+      } else {
+        const items = [first];
+        while (this.match('OP', ',')) {
+          if (this.peek().type === 'OP' && this.peek().value === '}') break;
+          items.push(this.parseExpr());
+        }
+        this.expect('OP', '}', "unclosed '{'");
+        return { type: 'Set', items, line: t.line };
+      }
+    }
+    throw new PyError('SyntaxError', `invalid syntax near '${t.value || t.type}'`, t.line);
+  }
+}
+
+function makeMathModule() {
+  return {
+    __pyModule: true,
+    name: 'math',
+    attrs: {
+      pi: Math.PI,
+      e: Math.E,
+      sqrt: x => { if (x < 0) throw new PyError('ValueError', 'math domain error'); return Math.sqrt(x); },
+      floor: x => Math.floor(x),
+      ceil: x => Math.ceil(x),
+      pow: (x, y) => Math.pow(x, y),
+      fabs: x => Math.abs(x),
+      sin: x => Math.sin(x),
+      cos: x => Math.cos(x),
+      tan: x => Math.tan(x),
+      log: (x, base) => base === undefined ? Math.log(x) : Math.log(x) / Math.log(base),
+      log10: x => Math.log10(x),
+      factorial: n => {
+        if (!Number.isInteger(n) || n < 0) throw new PyError('ValueError', 'factorial() not defined for negative/non-int values');
+        let r = 1; for (let i = 2; i <= n; i++) r *= i; return r;
+      },
+      gcd: (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) { [a, b] = [b, a % b]; } return a; }
+    }
+  };
+}
+
+function makeRandomModule() {
+  return {
+    __pyModule: true,
+    name: 'random',
+    attrs: {
+      random: () => Math.random(),
+      randint: (a, b) => Math.floor(Math.random() * (b - a + 1)) + a,
+      uniform: (a, b) => a + Math.random() * (b - a),
+      choice: seq => {
+        const arr = pyIterable(seq, 1);
+        if (!arr.length) throw new PyError('IndexError', 'Cannot choose from an empty sequence');
+        return arr[Math.floor(Math.random() * arr.length)];
+      },
+      shuffle: arr => {
+        if (!Array.isArray(arr)) throw new PyError('TypeError', 'shuffle requires a list');
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return PY_NONE;
+      }
+    }
+  };
+}
+
+async function runPython(code, opts = {}) {
+  const onPrint = opts.onPrint || (() => {});
+  const onInput = opts.onInput || (async () => '');
+  const maxSteps = opts.maxSteps || 40000;
+  const maxDepth = opts.maxDepth || 100;
+  const shouldStop = opts.shouldStop || (() => false);
+
+  const stdout = [];
+  let steps = 0;
+  let depth = 0;
+  const features = new Set();
+
+  const modules = { math: makeMathModule(), random: makeRandomModule() };
+
+  function stepGuard(line) {
+    if (shouldStop()) throw new PyError('Interrupted', 'تم إيقاف التشغيل', line);
+    if (++steps > maxSteps) {
+      throw new PyError('LoopLimitError', 'تجاوز الكود الحد الأقصى للتكرار (تحقق من عدم وجود حلقة لا نهائية while True)', line);
+    }
+  }
+
+  class Scope {
+    constructor(parent = null) {
+      this.parent = parent;
+      this.vars = new Map();
+      this.globals = new Set();
+    }
+    get(name, line) {
+      if (this.globals.has(name)) {
+        if (globalScope.vars.has(name)) return globalScope.vars.get(name);
+        throw new PyError('NameError', `name '${name}' is not defined`, line);
+      }
+      if (this.vars.has(name)) return this.vars.get(name);
+      if (this.parent) return this.parent.get(name, line);
+      if (builtins.has(name)) return builtins.get(name);
+      throw new PyError('NameError', `name '${name}' is not defined`, line);
+    }
+    set(name, val) {
+      if (this.globals.has(name)) { globalScope.vars.set(name, val); return; }
+      this.vars.set(name, val);
+    }
+    del(name, line) {
+      if (this.vars.has(name)) { this.vars.delete(name); return; }
+      throw new PyError('NameError', `name '${name}' is not defined`, line);
+    }
+  }
+
+  const builtins = new Map([
+    ['print', {
+      __pyBuiltin: true,
+      call: async (args, kwargs) => {
+        const sep = kwargs.sep !== undefined ? pyStr(kwargs.sep) : ' ';
+        const end = kwargs.end !== undefined ? pyStr(kwargs.end) : '\n';
+        const text = args.map(pyStr).join(sep) + end;
+        stdout.push(text);
+        onPrint(text);
+        return PY_NONE;
+      }
+    }],
+    ['input', {
+      __pyBuiltin: true,
+      call: async (args) => {
+        features.add('input');
+        const prompt = args.length ? pyStr(args[0]) : '';
+        if (prompt) { stdout.push(prompt); onPrint(prompt, true); }
+        const val = await onInput(prompt);
+        const s = val === null || val === undefined ? '' : String(val);
+        if (!opts.silentInputEcho) {
+          stdout.push(s + '\n');
+          onPrint(s + '\n', false, true);
+        }
+        return s;
+      }
+    }],
+    ['len', x => {
+      if (typeof x === 'string' || Array.isArray(x)) return x.length;
+      if (isTuple(x)) return x.items.length;
+      if (isDict(x) || isSet(x)) return x.map.size;
+      throw new PyError('TypeError', `object of type '${pyTypeName(x)}' has no len()`);
+    }],
+    ['range', (...args) => {
+      let start = 0, stop = 0, step = 1;
+      if (args.length === 1) stop = args[0];
+      else if (args.length === 2) { start = args[0]; stop = args[1]; }
+      else if (args.length === 3) { start = args[0]; stop = args[1]; step = args[2]; }
+      else throw new PyError('TypeError', 'range expected 1 to 3 arguments');
+      if (step === 0) throw new PyError('ValueError', 'range() arg 3 must not be zero');
+      const res = [];
+      if (step > 0) for (let i = start; i < stop; i += step) { res.push(i); if (res.length > 5000) break; }
+      else for (let i = start; i > stop; i += step) { res.push(i); if (res.length > 5000) break; }
+      return res;
+    }],
+    ['int', (x = 0, base) => {
+      if (typeof x === 'boolean') return x ? 1 : 0;
+      if (typeof x === 'number') return Math.trunc(x);
+      if (typeof x === 'string') {
+        const s = x.trim();
+        if (base !== undefined) {
+          const n = parseInt(s, base);
+          if (Number.isNaN(n)) throw new PyError('ValueError', `invalid literal for int() with base ${base}: '${x}'`);
+          return n;
+        }
+        if (!/^[+-]?\d+$/.test(s)) throw new PyError('ValueError', `invalid literal for int() with base 10: '${x}'`);
+        return parseInt(s, 10);
+      }
+      throw new PyError('TypeError', `int() argument must be a string or a number, not '${pyTypeName(x)}'`);
+    }],
+    ['float', (x = 0) => {
+      if (typeof x === 'boolean') return x ? 1.0 : 0.0;
+      if (typeof x === 'number') return x;
+      if (typeof x === 'string') {
+        const n = Number(x.trim());
+        if (x.trim() === '' || Number.isNaN(n)) throw new PyError('ValueError', `could not convert string to float: '${x}'`);
+        return n;
+      }
+      throw new PyError('TypeError', `float() argument must be a string or a number`);
+    }],
+    ['str', (x = '') => pyStr(x)],
+    ['bool', (x = false) => pyBool(x)],
+    ['list', (x) => x === undefined ? [] : Array.from(pyIterable(x, 1))],
+    ['tuple', (x) => makeTuple(x === undefined ? [] : Array.from(pyIterable(x, 1)))],
+    ['set', (x) => makeSet(x === undefined ? [] : pyIterable(x, 1))],
+    ['dict', (x) => {
+      if (x === undefined) return makeDict();
+      if (isDict(x)) return makeDict(Array.from(x.map.values()));
+      const pairs = pyIterable(x, 1).map(item => {
+        const arr = pyIterable(item, 1);
+        return [arr[0], arr[1]];
+      });
+      return makeDict(pairs);
+    }],
+    ['type', x => `<class '${pyTypeName(x)}'>`],
+    ['abs', x => Math.abs(x)],
+    ['round', (x, n) => {
+      if (n === undefined) return Math.round(x);
+      const p = Math.pow(10, n);
+      return Math.round(x * p) / p;
+    }],
+    ['pow', (a, b) => Math.pow(a, b)],
+    ['divmod', (a, b) => {
+      if (b === 0) throw new PyError('ZeroDivisionError', 'integer division or modulo by zero');
+      return makeTuple([Math.floor(a / b), ((a % b) + b) % b]);
+    }],
+    ['sum', (it, start = 0) => pyIterable(it, 1).reduce((a, b) => a + b, start)],
+    ['min', (...args) => {
+      const arr = args.length === 1 ? pyIterable(args[0], 1) : args;
+      if (!arr.length) throw new PyError('ValueError', 'min() arg is an empty sequence');
+      return arr.reduce((m, x) => pyCompare(x, m, '<', 1) ? x : m);
+    }],
+    ['max', (...args) => {
+      const arr = args.length === 1 ? pyIterable(args[0], 1) : args;
+      if (!arr.length) throw new PyError('ValueError', 'max() arg is an empty sequence');
+      return arr.reduce((m, x) => pyCompare(x, m, '>', 1) ? x : m);
+    }],
+    ['sorted', {
+      __pyBuiltin: true,
+      call: async (args, kwargs) => {
+        const arr = Array.from(pyIterable(args[0], 1));
+        const rev = pyBool(kwargs.reverse || false);
+        const keyFn = kwargs.key;
+        if (keyFn) {
+          const keyed = [];
+          for (const item of arr) keyed.push([await callValue(keyFn, [item], {}, 1), item]);
+          keyed.sort((a, b) => pyCompare(a[0], b[0], '<', 1) ? -1 : pyCompare(a[0], b[0], '>', 1) ? 1 : 0);
+          const out = keyed.map(p => p[1]);
+          return rev ? out.reverse() : out;
+        }
+        arr.sort((a, b) => pyCompare(a, b, '<', 1) ? -1 : pyCompare(a, b, '>', 1) ? 1 : 0);
+        return rev ? arr.reverse() : arr;
+      }
+    }],
+    ['reversed', it => Array.from(pyIterable(it, 1)).reverse()],
+    ['enumerate', (it, start = 0) => pyIterable(it, 1).map((v, i) => makeTuple([i + start, v]))],
+    ['zip', (...its) => {
+      const arrs = its.map(x => pyIterable(x, 1));
+      if (!arrs.length) return [];
+      const len = Math.min(...arrs.map(a => a.length));
+      const out = [];
+      for (let i = 0; i < len; i++) out.push(makeTuple(arrs.map(a => a[i])));
+      return out;
+    }],
+    ['map', {
+      __pyBuiltin: true,
+      call: async (args) => {
+        const fn = args[0], arr = pyIterable(args[1], 1), out = [];
+        for (const item of arr) out.push(await callValue(fn, [item], {}, 1));
+        return out;
+      }
+    }],
+    ['filter', {
+      __pyBuiltin: true,
+      call: async (args) => {
+        const fn = args[0], arr = pyIterable(args[1], 1), out = [];
+        for (const item of arr) {
+          const keep = isNone(fn) ? pyBool(item) : pyBool(await callValue(fn, [item], {}, 1));
+          if (keep) out.push(item);
+        }
+        return out;
+      }
+    }],
+    ['any', it => pyIterable(it, 1).some(pyBool)],
+    ['all', it => pyIterable(it, 1).every(pyBool)],
+    ['chr', n => String.fromCharCode(n)],
+    ['ord', s => { if (typeof s !== 'string' || s.length !== 1) throw new PyError('TypeError', 'ord() expected a character'); return s.charCodeAt(0); }],
+    ['isinstance', (obj, cls) => {
+      const t = pyTypeName(obj);
+      if (typeof cls === 'string' && cls.startsWith('<class')) return cls.includes(`'${t}'`);
+      return false;
+    }]
+  ]);
+
+  const globalScope = new Scope(null);
+
+  async function assignTarget(target, val, scope, line) {
+    if (target.type === 'Name') {
+      scope.set(target.name, val);
+    } else if (target.type === 'Tuple' || target.type === 'List') {
+      const items = pyIterable(val, line);
+      if (items.length !== target.items.length) {
+        throw new PyError('ValueError', `expected ${target.items.length} values to unpack (got ${items.length})`, line);
+      }
+      for (let i = 0; i < target.items.length; i++) {
+        await assignTarget(target.items[i], items[i], scope, line);
+      }
+    } else if (target.type === 'Subscript') {
+      const obj = await evalExpr(target.obj, scope);
+      const idx = await evalExpr(target.index, scope);
+      if (Array.isArray(obj)) {
+        let i = idx < 0 ? obj.length + idx : idx;
+        if (i < 0 || i >= obj.length) throw new PyError('IndexError', 'list assignment index out of range', line);
+        obj[i] = val;
+      } else if (isDict(obj)) {
+        obj.map.set(keyNorm(idx), [idx, val]);
+      } else {
+        throw new PyError('TypeError', `'${pyTypeName(obj)}' object does not support item assignment`, line);
+      }
+    } else {
+      throw new PyError('SyntaxError', 'cannot assign to expression', line);
+    }
+  }
+
+  function applyBinOp(op, l, r, line) {
+    if (op === '+') {
+      if (typeof l === 'string' && typeof r === 'string') return l + r;
+      if (Array.isArray(l) && Array.isArray(r)) return l.concat(r);
+      if (isTuple(l) && isTuple(r)) return makeTuple(l.items.concat(r.items));
+      if ((typeof l === 'number' || typeof l === 'boolean') && (typeof r === 'number' || typeof r === 'boolean')) return Number(l) + Number(r);
+      throw new PyError('TypeError', `unsupported operand type(s) for +: '${pyTypeName(l)}' and '${pyTypeName(r)}'`, line);
+    }
+    if (op === '-') {
+      if (isSet(l) && isSet(r)) {
+        const res = makeSet();
+        for (const [nk, v] of l.map.entries()) if (!r.map.has(nk)) res.map.set(nk, v);
+        return res;
+      }
+      if ((typeof l === 'number' || typeof l === 'boolean') && (typeof r === 'number' || typeof r === 'boolean')) return Number(l) - Number(r);
+      throw new PyError('TypeError', `unsupported operand type(s) for -: '${pyTypeName(l)}' and '${pyTypeName(r)}'`, line);
+    }
+    if (op === '*') {
+      if (typeof l === 'string' && typeof r === 'number') return l.repeat(Math.max(0, r));
+      if (typeof l === 'number' && typeof r === 'string') return r.repeat(Math.max(0, l));
+      if (Array.isArray(l) && typeof r === 'number') {
+        let out = []; for (let i = 0; i < Math.max(0, r); i++) out = out.concat(l); return out;
+      }
+      if (typeof l === 'number' && Array.isArray(r)) {
+        let out = []; for (let i = 0; i < Math.max(0, l); i++) out = out.concat(r); return out;
+      }
+      if ((typeof l === 'number' || typeof l === 'boolean') && (typeof r === 'number' || typeof r === 'boolean')) return Number(l) * Number(r);
+      throw new PyError('TypeError', `can't multiply '${pyTypeName(l)}' and '${pyTypeName(r)}'`, line);
+    }
+    if (op === '/') {
+      if (typeof l !== 'number' && typeof l !== 'boolean') throw new PyError('TypeError', `unsupported operand type for /`, line);
+      if (Number(r) === 0) throw new PyError('ZeroDivisionError', 'division by zero', line);
+      return Number(l) / Number(r);
+    }
+    if (op === '//') {
+      if (Number(r) === 0) throw new PyError('ZeroDivisionError', 'integer division or modulo by zero', line);
+      return Math.floor(Number(l) / Number(r));
+    }
+    if (op === '%') {
+      if (Number(r) === 0) throw new PyError('ZeroDivisionError', 'integer division or modulo by zero', line);
+      const a = Number(l), b = Number(r);
+      return ((a % b) + b) % b;
+    }
+    if (op === '**') {
+      return Math.pow(Number(l), Number(r));
+    }
+    throw new PyError('TypeError', `unsupported operator '${op}'`, line);
+  }
+
+  function getAttrMethod(obj, attr, line) {
+    if (isModule(obj)) {
+      if (Object.prototype.hasOwnProperty.call(obj.attrs, attr)) return obj.attrs[attr];
+      throw new PyError('AttributeError', `module '${obj.name}' has no attribute '${attr}'`, line);
+    }
+    if (typeof obj === 'string') {
+      const m = {
+        upper: () => obj.toUpperCase(),
+        lower: () => obj.toLowerCase(),
+        strip: (chars) => chars ? obj.replace(new RegExp(`^[${chars}]+|[${chars}]+$`, 'g'), '') : obj.trim(),
+        lstrip: () => obj.trimStart(),
+        rstrip: () => obj.trimEnd(),
+        split: (sep) => sep === undefined ? (obj.trim() === '' ? [] : obj.trim().split(/\s+/)) : obj.split(sep),
+        replace: (a, b) => obj.split(a).join(b),
+        join: (it) => pyIterable(it, line).map(pyStr).join(obj),
+        startswith: (p) => obj.startsWith(p),
+        endswith: (s) => obj.endsWith(s),
+        find: (sub) => obj.indexOf(sub),
+        index: (sub) => { const idx = obj.indexOf(sub); if (idx < 0) throw new PyError('ValueError', 'substring not found', line); return idx; },
+        count: (sub) => sub === '' ? obj.length + 1 : obj.split(sub).length - 1,
+        title: () => obj.replace(/\b\w/g, c => c.toUpperCase()),
+        capitalize: () => obj.length ? obj[0].toUpperCase() + obj.slice(1).toLowerCase() : '',
+        isdigit: () => /^\d+$/.test(obj),
+        isalpha: () => /^[A-Za-z\u0600-\u06FF]+$/.test(obj),
+        isalnum: () => /^[A-Za-z0-9\u0600-\u06FF]+$/.test(obj),
+        isspace: () => /^\s+$/.test(obj),
+        isupper: () => obj === obj.toUpperCase() && obj !== obj.toLowerCase(),
+        islower: () => obj === obj.toLowerCase() && obj !== obj.toUpperCase(),
+        swapcase: () => obj.split('').map(c => c === c.toUpperCase() ? c.toLowerCase() : c.toUpperCase()).join('')
+      };
+      if (m[attr]) return m[attr];
+    }
+    if (Array.isArray(obj)) {
+      const m = {
+        append: x => { obj.push(x); return PY_NONE; },
+        extend: it => { for (const x of pyIterable(it, line)) obj.push(x); return PY_NONE; },
+        insert: (i, x) => { obj.splice(i < 0 ? Math.max(0, obj.length + i) : i, 0, x); return PY_NONE; },
+        pop: (i = -1) => {
+          if (!obj.length) throw new PyError('IndexError', 'pop from empty list', line);
+          const idx = i < 0 ? obj.length + i : i;
+          if (idx < 0 || idx >= obj.length) throw new PyError('IndexError', 'pop index out of range', line);
+          return obj.splice(idx, 1)[0];
+        },
+        remove: x => {
+          const idx = obj.findIndex(v => pyEq(v, x));
+          if (idx < 0) throw new PyError('ValueError', 'list.remove(x): x not in list', line);
+          obj.splice(idx, 1); return PY_NONE;
+        },
+        clear: () => { obj.length = 0; return PY_NONE; },
+        copy: () => obj.slice(),
+        reverse: () => { obj.reverse(); return PY_NONE; },
+        sort: {
+          __pyBuiltin: true,
+          call: async (_, kwargs) => {
+            const rev = pyBool(kwargs.reverse || false);
+            obj.sort((a, b) => pyCompare(a, b, '<', line) ? -1 : pyCompare(a, b, '>', line) ? 1 : 0);
+            if (rev) obj.reverse();
+            return PY_NONE;
+          }
+        },
+        index: x => {
+          const idx = obj.findIndex(v => pyEq(v, x));
+          if (idx < 0) throw new PyError('ValueError', `${pyRepr(x)} is not in list`, line);
+          return idx;
+        },
+        count: x => obj.filter(v => pyEq(v, x)).length
+      };
+      if (m[attr]) return m[attr];
+    }
+    if (isDict(obj)) {
+      const m = {
+        keys: () => Array.from(obj.map.values()).map(([k]) => k),
+        values: () => Array.from(obj.map.values()).map(([, v]) => v),
+        items: () => Array.from(obj.map.values()).map(([k, v]) => makeTuple([k, v])),
+        get: (k, def = PY_NONE) => obj.map.has(keyNorm(k)) ? obj.map.get(keyNorm(k))[1] : def,
+        pop: (k, def) => {
+          const nk = keyNorm(k);
+          if (obj.map.has(nk)) { const val = obj.map.get(nk)[1]; obj.map.delete(nk); return val; }
+          if (def !== undefined) return def;
+          throw new PyError('KeyError', pyRepr(k), line);
+        },
+        update: other => {
+          if (isDict(other)) for (const [nk, pair] of other.map.entries()) obj.map.set(nk, [pair[0], pair[1]]);
+          return PY_NONE;
+        },
+        clear: () => { obj.map.clear(); return PY_NONE; },
+        copy: () => makeDict(Array.from(obj.map.values()))
+      };
+      if (m[attr]) return m[attr];
+    }
+    if (isSet(obj)) {
+      const m = {
+        add: x => { obj.map.set(keyNorm(x), x); return PY_NONE; },
+        remove: x => {
+          const nk = keyNorm(x);
+          if (!obj.map.has(nk)) throw new PyError('KeyError', pyRepr(x), line);
+          obj.map.delete(nk); return PY_NONE;
+        },
+        discard: x => { obj.map.delete(keyNorm(x)); return PY_NONE; },
+        clear: () => { obj.map.clear(); return PY_NONE; },
+        union: other => {
+          const res = makeSet(Array.from(obj.map.values()));
+          for (const v of pyIterable(other, line)) res.map.set(keyNorm(v), v);
+          return res;
+        },
+        intersection: other => {
+          const res = makeSet();
+          const o = new Set(pyIterable(other, line).map(keyNorm));
+          for (const [nk, v] of obj.map.entries()) if (o.has(nk)) res.map.set(nk, v);
+          return res;
+        }
+      };
+      if (m[attr]) return m[attr];
+    }
+    if (isTuple(obj)) {
+      const m = {
+        index: x => { const i = obj.items.findIndex(v => pyEq(v, x)); if (i < 0) throw new PyError('ValueError', 'tuple.index(x): x not in tuple', line); return i; },
+        count: x => obj.items.filter(v => pyEq(v, x)).length
+      };
+      if (m[attr]) return m[attr];
+    }
+    throw new PyError('AttributeError', `'${pyTypeName(obj)}' object has no attribute '${attr}'`, line);
+  }
+
+  async function callValue(fn, args, kwargs, line) {
+    if (fn && fn.__pyBuiltin) return await fn.call(args, kwargs);
+    if (typeof fn === 'function') return fn(...args);
+    if (isFunc(fn)) {
+      if (++depth > maxDepth) {
+        depth--;
+        throw new PyError('RecursionError', 'maximum recursion depth exceeded', line);
+      }
+      const local = new Scope(fn.closure);
+      let argIdx = 0;
+      const usedKw = new Set();
+      let varArgs = null, kwArgsParam = null;
+      for (const p of fn.params) {
+        if (p.kind === 'args') {
+          varArgs = p.name;
+          local.vars.set(p.name, makeTuple(args.slice(argIdx)));
+          argIdx = args.length;
+        } else if (p.kind === 'kwargs') {
+          kwArgsParam = p.name;
+        } else {
+          if (argIdx < args.length) {
+            local.vars.set(p.name, args[argIdx++]);
+          } else if (Object.prototype.hasOwnProperty.call(kwargs, p.name)) {
+            local.vars.set(p.name, kwargs[p.name]);
+            usedKw.add(p.name);
+          } else if (p.default !== undefined) {
+            local.vars.set(p.name, p.default);
+          } else {
+            depth--;
+            throw new PyError('TypeError', `${fn.name}() missing required positional argument: '${p.name}'`, line);
+          }
+        }
+      }
+      if (kwArgsParam) {
+        const entries = Object.entries(kwargs).filter(([k]) => !usedKw.has(k));
+        local.vars.set(kwArgsParam, makeDict(entries));
+      }
+      try {
+        if (fn.isLambda) {
+          return await evalExpr(fn.body, local);
+        }
+        await execBlock(fn.body, local);
+        return PY_NONE;
+      } catch (e) {
+        if (e instanceof ReturnSignal) return e.value;
+        throw e;
+      } finally {
+        depth--;
+      }
+    }
+    throw new PyError('TypeError', `'${pyTypeName(fn)}' object is not callable`, line);
+  }
+
+  async function evalFString(raw, scope, line) {
+    features.add('fstring');
+    let out = '';
+    let i = 0;
+    while (i < raw.length) {
+      if (raw[i] === '{') {
+        if (raw[i + 1] === '{') { out += '{'; i += 2; continue; }
+        let depthB = 1, j = i + 1;
+        while (j < raw.length && depthB > 0) {
+          if (raw[j] === '{') depthB++;
+          else if (raw[j] === '}') depthB--;
+          if (depthB > 0) j++;
+        }
+        if (depthB !== 0) throw new PyError('SyntaxError', 'f-string: expecting }', line);
+        const inside = raw.slice(i + 1, j);
+        // split format spec at top-level ':'
+        let exprSrc = inside, spec = '';
+        let pd = 0, colonIdx = -1;
+        for (let k = 0; k < inside.length; k++) {
+          const c = inside[k];
+          if ('([{'.includes(c)) pd++;
+          else if (')]}'.includes(c)) pd--;
+          else if (c === ':' && pd === 0) { colonIdx = k; break; }
+        }
+        if (colonIdx !== -1) {
+          exprSrc = inside.slice(0, colonIdx);
+          spec = inside.slice(colonIdx + 1);
+        }
+        const subTokens = tokenize(exprSrc.trim());
+        const subParser = new Parser(subTokens);
+        const subAst = subParser.parseExpr();
+        const val = await evalExpr(subAst, scope);
+        out += pyFormatValue(val, spec);
+        i = j + 1;
+      } else if (raw[i] === '}' && raw[i + 1] === '}') {
+        out += '}'; i += 2;
+      } else {
+        out += raw[i++];
+      }
+    }
+    return out;
+  }
+
+  async function evalExpr(node, scope) {
+    stepGuard(node.line);
+    switch (node.type) {
+      case 'Num': return node.value;
+      case 'Str': return node.value;
+      case 'FStr': return await evalFString(node.value, scope, node.line);
+      case 'Bool': return node.value;
+      case 'None': return PY_NONE;
+      case 'Name': return scope.get(node.name, node.line);
+      case 'List': {
+        features.add('list');
+        const out = [];
+        for (const it of node.items) out.push(await evalExpr(it, scope));
+        return out;
+      }
+      case 'Tuple': {
+        const out = [];
+        for (const it of node.items) out.push(await evalExpr(it, scope));
+        return makeTuple(out);
+      }
+      case 'Set': {
+        const out = [];
+        for (const it of node.items) out.push(await evalExpr(it, scope));
+        return makeSet(out);
+      }
+      case 'Dict': {
+        features.add('dict');
+        const pairs = [];
+        for (const [k, v] of node.pairs) {
+          pairs.push([await evalExpr(k, scope), await evalExpr(v, scope)]);
+        }
+        return makeDict(pairs);
+      }
+      case 'ListComp': {
+        features.add('listcomp');
+        const iterVal = pyIterable(await evalExpr(node.iter, scope), node.line);
+        const out = [];
+        const compScope = new Scope(scope);
+        for (const item of iterVal) {
+          stepGuard(node.line);
+          await assignTarget(node.target, item, compScope, node.line);
+          if (!node.cond || pyBool(await evalExpr(node.cond, compScope))) {
+            out.push(await evalExpr(node.expr, compScope));
+          }
+        }
+        return out;
+      }
+      case 'UnaryOp': {
+        const v = await evalExpr(node.operand, scope);
+        if (node.op === 'not') return !pyBool(v);
+        if (node.op === '-') return -Number(v);
+        if (node.op === '+') return +Number(v);
+        return v;
+      }
+      case 'BinOp': {
+        const l = await evalExpr(node.left, scope);
+        const r = await evalExpr(node.right, scope);
+        return applyBinOp(node.op, l, r, node.line);
+      }
+      case 'BoolOp': {
+        const l = await evalExpr(node.left, scope);
+        if (node.op === 'and') return pyBool(l) ? await evalExpr(node.right, scope) : l;
+        return pyBool(l) ? l : await evalExpr(node.right, scope);
+      }
+      case 'Compare': {
+        let cur = await evalExpr(node.left, scope);
+        for (let i = 0; i < node.ops.length; i++) {
+          const nxt = await evalExpr(node.rights[i], scope);
+          if (!pyCompare(cur, nxt, node.ops[i], node.line)) return false;
+          cur = nxt;
+        }
+        return true;
+      }
+      case 'IfExp': {
+        return pyBool(await evalExpr(node.cond, scope))
+          ? await evalExpr(node.body, scope)
+          : await evalExpr(node.alt, scope);
+      }
+      case 'Attr': {
+        const obj = await evalExpr(node.obj, scope);
+        return getAttrMethod(obj, node.attr, node.line);
+      }
+      case 'Subscript': {
+        const obj = await evalExpr(node.obj, scope);
+        const idx = await evalExpr(node.index, scope);
+        if (typeof obj === 'string' || Array.isArray(obj)) {
+          const i = idx < 0 ? obj.length + idx : idx;
+          if (i < 0 || i >= obj.length) throw new PyError('IndexError', 'index out of range', node.line);
+          return obj[i];
+        }
+        if (isTuple(obj)) {
+          const i = idx < 0 ? obj.items.length + idx : idx;
+          if (i < 0 || i >= obj.items.length) throw new PyError('IndexError', 'tuple index out of range', node.line);
+          return obj.items[i];
+        }
+        if (isDict(obj)) {
+          const nk = keyNorm(idx);
+          if (!obj.map.has(nk)) throw new PyError('KeyError', pyRepr(idx), node.line);
+          return obj.map.get(nk)[1];
+        }
+        throw new PyError('TypeError', `'${pyTypeName(obj)}' object is not subscriptable`, node.line);
+      }
+      case 'Slice': {
+        const obj = await evalExpr(node.obj, scope);
+        const seq = typeof obj === 'string' ? Array.from(obj) : (Array.isArray(obj) ? obj : (isTuple(obj) ? obj.items : null));
+        if (!seq) throw new PyError('TypeError', `'${pyTypeName(obj)}' object is not subscriptable`, node.line);
+        const len = seq.length;
+        const step = node.step ? await evalExpr(node.step, scope) : 1;
+        if (step === 0) throw new PyError('ValueError', 'slice step cannot be zero', node.line);
+        let start = node.start ? await evalExpr(node.start, scope) : (step > 0 ? 0 : len - 1);
+        let stop = node.stop ? await evalExpr(node.stop, scope) : (step > 0 ? len : -len - 1);
+        if (start < 0) start = Math.max(step > 0 ? 0 : -1, len + start);
+        if (start >= len) start = step > 0 ? len : len - 1;
+        if (stop < 0) stop = Math.max(step > 0 ? 0 : -1, len + stop);
+        if (stop > len) stop = len;
+        const out = [];
+        if (step > 0) for (let i = start; i < stop; i += step) out.push(seq[i]);
+        else for (let i = start; i > stop; i += step) out.push(seq[i]);
+        if (typeof obj === 'string') return out.join('');
+        if (isTuple(obj)) return makeTuple(out);
+        return out;
+      }
+      case 'Lambda': {
+        features.add('lambda');
+        const params = [];
+        for (const p of node.params) {
+          params.push({ name: p.name, kind: p.kind, default: p.default ? await evalExpr(p.default, scope) : undefined });
+        }
+        return { __pyFunc: true, name: '<lambda>', params, body: node.body, closure: scope, isLambda: true };
+      }
+      case 'Call': {
+        const fn = await evalExpr(node.func, scope);
+        const args = [];
+        for (const a of node.args) {
+          const val = await evalExpr(a.value, scope);
+          if (a.star) args.push(...pyIterable(val, node.line));
+          else args.push(val);
+        }
+        const kwargs = {};
+        for (const kw of node.kwargs) {
+          const val = await evalExpr(kw.value, scope);
+          if (kw.star && isDict(val)) {
+            for (const [k, v] of val.map.values()) kwargs[k] = v;
+          } else {
+            kwargs[kw.key] = val;
+          }
+        }
+        return await callValue(fn, args, kwargs, node.line);
+      }
+      default:
+        throw new PyError('RuntimeError', `unsupported expression ${node.type}`, node.line);
+    }
+  }
+
+  async function execBlock(stmts, scope) {
+    for (const s of stmts) {
+      stepGuard(s.line);
+      await execStmt(s, scope);
+    }
+  }
+
+  async function execStmt(node, scope) {
+    switch (node.type) {
+      case 'Pass': return;
+      case 'Break': throw new BreakSignal();
+      case 'Continue': throw new ContinueSignal();
+      case 'Global':
+        for (const n of node.names) scope.globals.add(n);
+        return;
+      case 'Return': {
+        const val = node.value ? await evalExpr(node.value, scope) : PY_NONE;
+        throw new ReturnSignal(val);
+      }
+      case 'ExprStmt':
+        await evalExpr(node.expr, scope);
+        return;
+      case 'Assign': {
+        const val = await evalExpr(node.value, scope);
+        for (const target of node.targets) await assignTarget(target, val, scope, node.line);
+        return;
+      }
+      case 'AugAssign': {
+        const cur = await evalExpr(node.target, scope);
+        const rhs = await evalExpr(node.value, scope);
+        const next = applyBinOp(node.op, cur, rhs, node.line);
+        await assignTarget(node.target, next, scope, node.line);
+        return;
+      }
+      case 'Del': {
+        if (node.target.type === 'Name') scope.del(node.target.name, node.line);
+        else if (node.target.type === 'Subscript') {
+          const obj = await evalExpr(node.target.obj, scope);
+          const idx = await evalExpr(node.target.index, scope);
+          if (Array.isArray(obj)) obj.splice(idx < 0 ? obj.length + idx : idx, 1);
+          else if (isDict(obj)) obj.map.delete(keyNorm(idx));
+        }
+        return;
+      }
+      case 'Import': {
+        for (const it of node.items) {
+          if (!modules[it.mod]) throw new PyError('ModuleNotFoundError', `No module named '${it.mod}' (المتاح: math, random)`, node.line);
+          scope.set(it.alias, modules[it.mod]);
+        }
+        return;
+      }
+      case 'FromImport': {
+        const mod = modules[node.mod];
+        if (!mod) throw new PyError('ModuleNotFoundError', `No module named '${node.mod}' (المتاح: math, random)`, node.line);
+        for (const it of node.names) {
+          if (it.name === '*') {
+            for (const [k, v] of Object.entries(mod.attrs)) scope.set(k, v);
+          } else {
+            if (!Object.prototype.hasOwnProperty.call(mod.attrs, it.name)) {
+              throw new PyError('ImportError', `cannot import name '${it.name}' from '${it.mod}'`, node.line);
+            }
+            scope.set(it.alias, mod.attrs[it.name]);
+          }
+        }
+        return;
+      }
+      case 'If': {
+        features.add('if');
+        if (pyBool(await evalExpr(node.cond, scope))) {
+          await execBlock(node.body, scope);
+          return;
+        }
+        for (const e of node.elifs) {
+          if (pyBool(await evalExpr(e.cond, scope))) {
+            await execBlock(e.body, scope);
+            return;
+          }
+        }
+        if (node.elseBody.length) await execBlock(node.elseBody, scope);
+        return;
+      }
+      case 'For': {
+        features.add('for');
+        const arr = Array.from(pyIterable(await evalExpr(node.iter, scope), node.line));
+        let broke = false;
+        for (const item of arr) {
+          stepGuard(node.line);
+          await assignTarget(node.target, item, scope, node.line);
+          try {
+            await execBlock(node.body, scope);
+          } catch (e) {
+            if (e instanceof BreakSignal) { broke = true; break; }
+            if (e instanceof ContinueSignal) continue;
+            throw e;
+          }
+        }
+        if (!broke && node.elseBody && node.elseBody.length) {
+          await execBlock(node.elseBody, scope);
+        }
+        return;
+      }
+      case 'While': {
+        features.add('while');
+        let broke = false;
+        while (pyBool(await evalExpr(node.cond, scope))) {
+          stepGuard(node.line);
+          try {
+            await execBlock(node.body, scope);
+          } catch (e) {
+            if (e instanceof BreakSignal) { broke = true; break; }
+            if (e instanceof ContinueSignal) continue;
+            throw e;
+          }
+        }
+        if (!broke && node.elseBody && node.elseBody.length) {
+          await execBlock(node.elseBody, scope);
+        }
+        return;
+      }
+      case 'Def': {
+        features.add('def');
+        const params = [];
+        for (const p of node.params) {
+          params.push({ name: p.name, kind: p.kind, default: p.default ? await evalExpr(p.default, scope) : undefined });
+        }
+        scope.set(node.name, { __pyFunc: true, name: node.name, params, body: node.body, closure: scope, isLambda: false });
+        return;
+      }
+      case 'Try': {
+        try {
+          await execBlock(node.body, scope);
+        } catch (err) {
+          if (err instanceof ReturnSignal || err instanceof BreakSignal || err instanceof ContinueSignal || err.pyType === 'Interrupted') throw err;
+          let handled = false;
+          for (const h of node.handlers) {
+            if (!h.excType || h.excType === 'Exception' || h.excType === err.pyType) {
+              if (h.excName) scope.set(h.excName, err.message);
+              await execBlock(h.body, scope);
+              handled = true;
+              break;
+            }
+          }
+          if (!handled) throw err;
+        }
+        return;
+      }
+      case 'Raise': {
+        const msg = node.value ? pyStr(await evalExpr(node.value, scope)) : 'error';
+        throw new PyError('Exception', msg, node.line);
+      }
+    }
+  }
+
+  const t0 = performance.now();
+  let error = null;
+  try {
+    const tokens = tokenize(code);
+    const ast = new Parser(tokens).parseProgram();
+    await execBlock(ast, globalScope);
+  } catch (e) {
+    if (e instanceof PyError) error = e;
+    else error = new PyError('RuntimeError', e.message || String(e), 1);
+  }
+  const elapsedMs = performance.now() - t0;
+
+  const vars = [];
+  for (const [k, v] of globalScope.vars.entries()) {
+    if (isModule(v)) continue;
+    vars.push({ name: k, type: pyTypeName(v), value: pyRepr(v), raw: v });
+  }
+
+  return {
+    stdout: stdout.join(''),
+    error,
+    vars,
+    elapsedMs,
+    features: Array.from(features),
+    callFunc: async (name, args = [], kwargs = {}) => {
+      if (!globalScope.vars.has(name)) throw new PyError('NameError', `الدالة '${name}' غير معرّفة`, 1);
+      const fn = globalScope.vars.get(name);
+      return await callValue(fn, args, kwargs, 1);
+    },
+    getVar: name => globalScope.vars.has(name) ? globalScope.vars.get(name) : undefined
+  };
+}
+
+/* ============================================================================
+ * 2. ARABIC ERROR EXPLAINER & LIVE STATIC ANALYZER
+ * ============================================================================ */
+
+function explainErrorArabic(err) {
+  const m = err.message || '';
+  if (err.pyType === 'IndentationError') {
+    return 'خطأ في المسافات البادئة: تأكد من ترك 4 مسافات بعد السطر المنتهي بنقطتين (:) وأن جميع أسطر الكتلة بنفس المحاذاة.';
+  }
+  if (err.pyType === 'NameError') {
+    const nameMatch = m.match(/'([^']+)'/);
+    const name = nameMatch ? nameMatch[1] : '';
+    const suggestions = {
+      'Print': 'اكتب print بأحرف صغيرة!',
+      'prnt': 'هل تقصد print ؟',
+      'INPUT': 'اكتب input بأحرف صغيرة!',
+      'true': 'في بايثون تُكتب True بحرف كبير.',
+      'false': 'في بايثون تُكتب False بحرف كبير.',
+      'none': 'في بايثون تُكتب None بحرف كبير.'
+    };
+    if (suggestions[name]) return `المعرّف «${name}» غير معروف. ${suggestions[name]}`;
+    return `المتغير أو الدالة «${name}» غير معرّف بعد. تأكد من إنشائه قبل استخدامه ومن صحة الإملاء وحالة الأحرف.`;
+  }
+  if (err.pyType === 'ZeroDivisionError') {
+    return 'لا يمكن القسمة على صفر! تحقق من قيمة المقسوم عليه أو أضف شرطًا (if b != 0:) قبل القسمة.';
+  }
+  if (err.pyType === 'IndexError') {
+    return 'تحاول الوصول إلى عنصر خارج حدود القائمة أو النص. تذكّر أن الترقيم في بايثون يبدأ من 0 وينتهي عند len(x) - 1.';
+  }
+  if (err.pyType === 'KeyError') {
+    return 'المفتاح غير موجود في القاموس. جرّب استخدام dict.get(key, default) لتجنب هذا الخطأ.';
+  }
+  if (err.pyType === 'ValueError') {
+    return 'القيمة المُعطاة غير مناسبة لهذه العملية (مثل تحويل نص غير رقمي إلى int).';
+  }
+  if (err.pyType === 'TypeError') {
+    return 'نوع البيانات غير متوافق مع هذه العملية. مثلًا: لدمج رقم مع نص استخدم f-string أو str(num).';
+  }
+  if (err.pyType === 'LoopLimitError') {
+    return 'استمرت الحلقة عددًا كبيرًا جدًا من المرات. تأكد أن متغير الشرط يتغير داخل حلقة while حتى تتوقف.';
+  }
+  if (err.pyType === 'SyntaxError') {
+    if (m.includes("expected ':'")) return 'نسيت النقطتين (:) في نهاية سطر if أو for أو while أو def.';
+    if (m.includes('unterminated string')) return 'يوجد نص مفتوح لم تُغلق علامة الاقتباس الخاصة به (" أو \').';
+    if (m.includes("unclosed '('")) return 'يوجد قوس دائري مفتوح ( لم يتم إغلاقه بـ ).';
+    if (m.includes("unclosed '['")) return 'يوجد قوس قائمة مفتوح [ لم يتم إغلاقه بـ ].';
+    if (m.includes("unclosed '{'")) return 'يوجد قوس معقوف مفتوح { لم يتم إغلاقه بـ }.';
+    return 'خطأ نحوي في كتابة الكود. راجع الأقواس وعلامات الاقتباس والنقطتين (:) في هذا السطر.';
+  }
+  return m;
+}
+
+function analyzeCodeLive(code, lastResult) {
+  const tips = [];
+  const lines = code.split('\n');
+
+  lines.forEach((raw, idx) => {
+    const ln = idx + 1;
+    const stripped = raw.trim();
+    if (!stripped || stripped.startsWith('#')) return;
+
+    // Missing colon on block header
+    if (/^(if|elif|else|for|while|def|try|except)\b/.test(stripped) && !stripped.includes(':') && !stripped.endsWith('\\')) {
+      tips.push({ kind: 'warn', line: ln, title: 'نقطتان مفقودتان (:)', text: `في السطر ${ln}، يجب أن ينتهي سطر «${stripped.split(/\s+/)[0]}» بنقطتين (:) لبدء الكتلة البرمجية.` });
+    }
+    // else if instead of elif
+    if (/^else\s+if\b/.test(stripped)) {
+      tips.push({ kind: 'warn', line: ln, title: 'استخدم elif', text: `في بايثون نكتب elif بدلًا من else if (السطر ${ln}).` });
+    }
+    // Single = inside if/elif/while
+    const condMatch = stripped.match(/^(if|elif|while)\s+(.+?):?$/);
+    if (condMatch) {
+      const condPart = condMatch[2].replace(/["'].*?["']/g, '');
+      if (/(?<![=!<>])=(?!=)/.test(condPart)) {
+        tips.push({ kind: 'error', line: ln, title: 'مقارنة أم إسناد؟', text: `في السطر ${ln} استخدمت (=) داخل شرط. للمقارنة في بايثون نستخدم علامتين (==).` });
+      }
+    }
+    // Common case typos
+    if (/\bPrint\s*\(/.test(raw)) {
+      tips.push({ kind: 'warn', line: ln, title: 'حالة الأحرف', text: `السطر ${ln}: بايثون حساسة لحالة الأحرف. اكتب print وليس Print.` });
+    }
+    if (/\b(true|false)\b/.test(raw.replace(/["'].*?["']/g, ''))) {
+      tips.push({ kind: 'warn', line: ln, title: 'True / False', text: `السطر ${ln}: القيم المنطقية في بايثون تبدأ بحرف كبير (True و False).` });
+    }
+    // Unclosed print or bare missing indent after colon
+    if (stripped.endsWith(':') && idx + 1 < lines.length) {
+      let k = idx + 1;
+      while (k < lines.length && lines[k].trim() === '') k++;
+      if (k < lines.length) {
+        const curIndent = raw.match(/^\s*/)[0].length;
+        const nxtIndent = lines[k].match(/^\s*/)[0].length;
+        if (nxtIndent <= curIndent && !lines[k].trim().startsWith('#')) {
+          tips.push({ kind: 'warn', line: k + 1, title: 'تحتاج مسافة بادئة', text: `السطر ${k + 1} يأتي بعد (:) لذا يجب إزاحته 4 مسافات لليمين.` });
+        }
+      }
+    }
+  });
+
+  if (lastResult && lastResult.error && lastResult.error.pyType !== 'Interrupted') {
+    tips.unshift({
+      kind: 'error',
+      line: lastResult.error.line,
+      title: `${lastResult.error.pyType} (سطر ${lastResult.error.line})`,
+      text: explainErrorArabic(lastResult.error)
+    });
+  } else if (lastResult && !lastResult.error && tips.length === 0) {
+    tips.push({
+      kind: 'ok',
+      line: null,
+      title: 'كودك سليم ويعمل بنجاح!',
+      text: buildSmartPraise(lastResult)
+    });
+  }
+
+  return tips;
+}
+
+function buildSmartPraise(res) {
+  const f = res.features || [];
+  if (f.includes('def')) return 'رائع! استخدامك للدوال (def) يجعل كودك منظمًا وقابلًا لإعادة الاستخدام. اضغط «اسألني سؤالاً» لاختبار فهمك!';
+  if (f.includes('listcomp')) return 'ممتاز! استخدام List Comprehension يختصر الحلقة في سطر أنيق وواضح.';
+  if (f.includes('dict')) return 'جميل جدًا! القواميس مثالية لربط المفاتيح بالقيم والوصول السريع للبيانات.';
+  if (f.includes('for') || f.includes('while')) return 'عمل رائع مع الحلقات! جرّب طباعة القيمة في كل تكرار أو اضغط «اسألني سؤالاً».';
+  if (f.includes('if')) return 'أحسنت في استخدام الشروط! فكّر: ماذا سيحدث لو غيّرت القيمة لاختبار الفرع الآخر (else)؟';
+  if (f.includes('fstring')) return 'ممتاز! الـ f-strings هي أنظف طريقة لدمج المتغيرات داخل النصوص.';
+  return 'أداء جيد! جرّب تعديل القيم أو اضغط «اسألني سؤالاً عن كودي» ليتحداك المعلم المباشر.';
+}
+
+/* ============================================================================
+ * 3. CURRICULUM (8 INTERACTIVE LESSONS), TEMPLATES, AND STANDALONE QUIZ
+ * ============================================================================ */
+
+const LESSONS = [
+  {
+    id: 'print',
+    badge: 'الدرس 1',
+    title: 'الطباعة والرسائل — print()',
+    explain: 'أول ما تتعلمه في بايثون هو جعل البرنامج يتحدث معك! الدالة print() تعرض النصوص والأرقام على شاشة المخرجات. النصوص تُكتب دائمًا داخل علامتي اقتباس " " أو \' \'.',
+    example: 'print("أهلًا بك في عالم بايثون!")\nprint("العمر:", 20)\nprint(5 + 3)',
+    starter: '# اطبع رسالة ترحيب تتضمن اسمك أو كلمة Python\nprint("")\n',
+    task: 'استخدم الدالة print() لطباعة جملة تحتوي على الكلمة "Python" (مثل: Hello Python أو أتعلم Python).',
+    hints: [
+      'ضع النص داخل علامتي اقتباس مزدوجة: print("أتعلم Python")',
+      'تأكد من كتابة print بحرف p صغير ووجود القوسين ().'
+    ],
+    solution: 'print("أنا أتعلم Python الآن!")\n',
+    miniQ: {
+      q: 'ما الناتج من الأمر: print("2" + "3") ؟',
+      options: ['5', '23', 'خطأ TypeError', '2 + 3'],
+      answer: 1,
+      explain: 'لأن الرقمين محاطان بعلامتي اقتباس، فهما نصّان (str). والجمع (+) بين نصّين يدمجهما معًا ليصبح الناتج 23!'
+    },
+    check: async (code) => {
+      const r = await runPython(code, { onInput: async () => '' });
+      if (r.error) return { ok: false, items: [{ pass: false, msg: `ظهر خطأ: ${explainErrorArabic(r.error)}` }] };
+      const out = r.stdout.trim();
+      const hasOut = out.length > 0;
+      const hasPy = /python/i.test(out);
+      return {
+        ok: hasOut && hasPy,
+        items: [
+          { pass: hasOut, msg: hasOut ? 'تمت طباعة مخرجات بنجاح' : 'لم يُطبع أي نص — استخدم print()' },
+          { pass: hasPy, msg: hasPy ? 'تحتوي الرسالة على الكلمة Python' : 'أضف كلمة Python داخل النص المطبوع' }
+        ]
+      };
+    }
+  },
+  {
+    id: 'vars',
+    badge: 'الدرس 2',
+    title: 'المتغيرات والأنواع — f-string',
+    explain: 'المتغير يشبه صندوقًا باسم خاص تحفظ فيه قيمة (رقم، نص، قيمة منطقية...). ولدمج المتغيرات داخل نص بسهولة نستخدم f-string بوضع حرف f قبل علامة الاقتباس وكتابة اسم المتغير داخل { }.',
+    example: 'name = "سارة"\nage = 19\nprint(f"مرحبًا {name}، عمرك {age} سنة")',
+    starter: '# عرّف المتغيرين name و score ثم اطبعهما باستخدام f-string\nname = "أحمد"\nscore = 95\n',
+    task: 'عرّف متغيرًا باسم name (نص) ومتغيرًا باسم score (رقم)، ثم اطبع رسالة تحتوي على قيمتيهما معًا.',
+    hints: [
+      'مثال للتعريف: name = "ليلى" و score = 90',
+      'للطباعة: print(f"الطالب {name} حصل على {score}")'
+    ],
+    solution: 'name = "أحمد"\nscore = 95\nprint(f"الطالب {name} حصل على {score} نقطة")\n',
+    miniQ: {
+      q: 'أي من الأسطر التالية ينشئ متغيرًا من نوع عدد عشري (float)؟',
+      options: ['x = "3.5"', 'x = 3', 'x = 3.5', 'x = True'],
+      answer: 2,
+      explain: 'القيمة 3.5 بدون علامتي اقتباس هي float. أما "3.5" فهي نص (str)، و 3 عدد صحيح (int)، و True منطقية (bool).'
+    },
+    check: async (code) => {
+      const r = await runPython(code, { onInput: async () => '' });
+      if (r.error) return { ok: false, items: [{ pass: false, msg: explainErrorArabic(r.error) }] };
+      const nameV = r.getVar('name');
+      const scoreV = r.getVar('score');
+      const c1 = typeof nameV === 'string' && nameV.trim().length > 0;
+      const c2 = typeof scoreV === 'number';
+      const c3 = c1 && c2 && r.stdout.includes(nameV) && r.stdout.includes(String(scoreV));
+      return {
+        ok: c1 && c2 && c3,
+        items: [
+          { pass: c1, msg: c1 ? `المتغير name معرّف كنص (${nameV})` : 'عرّف متغير name كنص غير فارغ' },
+          { pass: c2, msg: c2 ? `المتغير score معرّف كرقم (${scoreV})` : 'عرّف متغير score كرقم (int أو float)' },
+          { pass: c3, msg: c3 ? 'تمت طباعة الاسمين والقيمتين معًا' : 'اطبع قيمة name و score في المخرجات' }
+        ]
+      };
+    }
+  },
+  {
+    id: 'input',
+    badge: 'الدرس 3',
+    title: 'التفاعل مع المستخدم — input()',
+    explain: 'الدالة input() تجعل برنامجك يسأل المستخدم وينتظر إجابته! انتبه لقاعدة ذهبية: input() تُعيد نصًا (str) دائمًا، لذا إذا أردت إجراء عمليات حسابية فحوّلها باستخدام int() أو float().',
+    example: 'age = int(input("كم عمرك؟ "))\nprint(f"بعد 5 سنوات سيصبح عمرك {age + 5}")',
+    starter: '# اسأل المستخدم عن سنة ميلاده واحسب عمره في سنة 2026\nbirth = int(input("سنة الميلاد: "))\n',
+    task: 'اقرأ سنة الميلاد عبر input() وحوّلها إلى رقم، ثم احسب واطبع العمر في سنة 2026 (2026 - birth).',
+    hints: [
+      'حوّل الإدخال إلى عدد صحيح باستخدام int(input(...))',
+      'احسب age = 2026 - birth ثم اطبع age'
+    ],
+    solution: 'birth = int(input("سنة الميلاد: "))\nage = 2026 - birth\nprint(f"عمرك في 2026 هو: {age} سنة")\n',
+    miniQ: {
+      q: 'ماذا يُعيد الأمر x = input("أدخل رقمًا: ") إذا كتب المستخدم 7؟',
+      options: ['الرقم 7 (int)', 'النص "7" (str)', 'القيمة 7.0 (float)', 'None'],
+      answer: 1,
+      explain: 'input() تُعيد النص دائمًا ("7")، لذا إن حاولت حساب x + 1 بدون int(x) سيظهر خطأ TypeError.'
+    },
+    check: async (code) => {
+      const inputs1 = ['2000'];
+      let i1 = 0;
+      const r1 = await runPython(code, { onInput: async () => inputs1[i1++] || '0', silentInputEcho: true });
+      const inputs2 = ['2010'];
+      let i2 = 0;
+      const r2 = await runPython(code, { onInput: async () => inputs2[i2++] || '0', silentInputEcho: true });
+      if (r1.error) return { ok: false, items: [{ pass: false, msg: explainErrorArabic(r1.error) }] };
+      const p1 = r1.stdout.includes('26');
+      const p2 = r2.stdout.includes('16');
+      return {
+        ok: p1 && p2,
+        items: [
+          { pass: p1, msg: p1 ? 'عند إدخال 2000 ظهر الناتج 26' : 'عند إدخال 2000 لم يظهر الرقم 26 في الناتج' },
+          { pass: p2, msg: p2 ? 'عند إدخال 2010 ظهر الناتج 16' : 'عند إدخال 2010 لم يظهر الرقم 16 في الناتج' }
+        ]
+      };
+    }
+  },
+  {
+    id: 'if',
+    badge: 'الدرس 4',
+    title: 'اتخاذ القرارات — if / elif / else',
+    explain: 'تسمح الشروط لبرنامجك باختيار مسار مختلف حسب البيانات. تذكّر القواعد الثلاث: استخدم (==) للمقارنة، وضع نقطتين (:) نهاية السطر، وأزح أسطر الكتلة بـ 4 مسافات.',
+    example: 'temp = 32\nif temp > 30:\n    print("الجو حار")\nelse:\n    print("الجو معتدل")',
+    starter: 'n = 8\n# اطبع "even" إذا كان العدد زوجيًا أو "odd" إذا كان فرديًا\n',
+    task: 'استخدم if و else مع عامل الباقي (%) لطباعة "even" إذا كان n زوجيًا أو "odd" إذا كان فرديًا (سنختبر كودك بقيم متعددة لـ n).',
+    hints: [
+      'العدد زوجي عندما يكون n % 2 == 0',
+      'اكتب شرط if n % 2 == 0: print("even") وبعده else: print("odd")'
+    ],
+    solution: 'n = 8\nif n % 2 == 0:\n    print("even")\nelse:\n    print("odd")\n',
+    miniQ: {
+      q: 'أي عامل نستخدم لمعرفة ما إذا كان المتغير a يساوي 10؟',
+      options: ['a = 10', 'a == 10', 'a := 10', 'a equals 10'],
+      answer: 1,
+      explain: 'العلامة الواحدة (=) للإسناد وتخزين القيمة، أما العلامتان (==) فللمقارنة وإرجاع True أو False.'
+    },
+    check: async (code) => {
+      const stripN = (c, val) => c.replace(/^\s*n\s*=\s*[^\n]+/m, `n = ${val}`);
+      const r1 = await runPython(stripN(code, 4));
+      const r2 = await runPython(stripN(code, 7));
+      if (r1.error) return { ok: false, items: [{ pass: false, msg: explainErrorArabic(r1.error) }] };
+      const p1 = r1.stdout.toLowerCase().includes('even') && !r1.stdout.toLowerCase().includes('odd');
+      const p2 = r2.stdout.toLowerCase().includes('odd') && !r2.stdout.toLowerCase().includes('even');
+      return {
+        ok: p1 && p2,
+        items: [
+          { pass: p1, msg: p1 ? 'عند n = 4 طُبع even' : 'عند n = 4 يجب طباعة even' },
+          { pass: p2, msg: p2 ? 'عند n = 7 طُبع odd' : 'عند n = 7 يجب طباعة odd' }
+        ]
+      };
+    }
+  },
+  {
+    id: 'loops',
+    badge: 'الدرس 5',
+    title: 'الحلقات والتكرار — for و range()',
+    explain: 'بدلًا من تكرار كتابة السطر 10 مرات، تجعلك الحلقة for تنفّذ الكود تلقائيًا. الدالة range(1, 6) تولّد الأرقام من 1 حتى 5 (الحد الأخير غير داخل!).',
+    example: 'for i in range(1, 6):\n    print(f"الخطوة {i}")',
+    starter: '# احسب مجموع الأرقام من 1 إلى 10 في متغير باسم total واطبعه\ntotal = 0\n',
+    task: 'استخدم حلقة for لحساب مجموع الأرقام من 1 إلى 10 (شاملًا 10) وخزّنه في متغير باسم total ثم اطبعه.',
+    hints: [
+      'لتشمل الرقم 10 استخدم range(1, 11)',
+      'داخل الحلقة اكتب: total += i'
+    ],
+    solution: 'total = 0\nfor i in range(1, 11):\n    total += i\nprint("المجموع:", total)\n',
+    miniQ: {
+      q: 'ما الأرقام التي يولّدها range(3) ؟',
+      options: ['1, 2, 3', '0, 1, 2', '0, 1, 2, 3', '3 فقط'],
+      answer: 1,
+      explain: 'range(n) يبدأ من 0 دائمًا ويتوقف قبل n، إذن range(3) تعطي 0 ثم 1 ثم 2.'
+    },
+    check: async (code) => {
+      const r = await runPython(code);
+      if (r.error) return { ok: false, items: [{ pass: false, msg: explainErrorArabic(r.error) }] };
+      const hasFor = r.features.includes('for') || r.features.includes('while');
+      const totalVal = r.getVar('total');
+      const okTotal = totalVal === 55;
+      const printed = r.stdout.includes('55');
+      return {
+        ok: hasFor && okTotal && printed,
+        items: [
+          { pass: hasFor, msg: hasFor ? 'استخدمت حلقة تكرار بنجاح' : 'استخدم حلقة for أو while في الحل' },
+          { pass: okTotal, msg: okTotal ? 'قيمة total تساوي 55 ✓' : `قيمة total الحالية ${totalVal} (المتوقع 55)` },
+          { pass: printed, msg: printed ? 'تمت طباعة المجموع 55' : 'لا تنسَ طباعة total باستخدام print()' }
+        ]
+      };
+    }
+  },
+  {
+    id: 'lists',
+    badge: 'الدرس 6',
+    title: 'القوائم — list',
+    explain: 'القائمة تحفظ عدة قيم مرتبة داخل أقواس مربعة [ ]. يمكنك إضافة عنصر باستخدام .append()، ومعرفة الطول بـ len()، والمجموع بـ sum().',
+    example: 'fruits = ["تفاح", "موز"]\nfruits.append("مانجو")\nprint(len(fruits), fruits[0])',
+    starter: 'nums = [10, 20, 30]\n# أضف الرقم 40 إلى القائمة ثم احسب واطبع المتوسط\n',
+    task: 'أضف الرقم 40 إلى القائمة nums باستخدام append()، ثم احسب المتوسط (avg = sum(nums) / len(nums)) واطبع النتيجة.',
+    hints: [
+      'لإضافة 40: nums.append(40)',
+      'لحساب المتوسط: avg = sum(nums) / len(nums) ثم print(avg)'
+    ],
+    solution: 'nums = [10, 20, 30]\nnums.append(40)\navg = sum(nums) / len(nums)\nprint("المتوسط:", avg)\n',
+    miniQ: {
+      q: 'إذا كانت items = ["a", "b", "c"] فما قيمة items[-1] ؟',
+      options: ['"a"', '"b"', '"c"', 'خطأ IndexError'],
+      answer: 2,
+      explain: 'الفهرس السالب في بايثون يبدأ العدّ من نهاية القائمة! لذلك items[-1] يعطي آخر عنصر وهو "c".'
+    },
+    check: async (code) => {
+      const r = await runPython(code);
+      if (r.error) return { ok: false, items: [{ pass: false, msg: explainErrorArabic(r.error) }] };
+      const nums = r.getVar('nums');
+      const has40 = Array.isArray(nums) && nums.length === 4 && nums[3] === 40;
+      const printed = r.stdout.includes('25');
+      return {
+        ok: has40 && printed,
+        items: [
+          { pass: has40, msg: has40 ? 'تمت إضافة 40 إلى القائمة nums' : 'استخدم nums.append(40) لتصبح [10, 20, 30, 40]' },
+          { pass: printed, msg: printed ? 'تمت طباعة المتوسط الصحيح (25)' : 'اطبع المتوسط avg (المتوقع 25.0)' }
+        ]
+      };
+    }
+  },
+  {
+    id: 'defs',
+    badge: 'الدرس 7',
+    title: 'الدوال — def و return',
+    explain: 'الدالة تُغلّف خطوات متكررة داخل اسم واحد. الكلمة return تُرجع النتيجة إلى مكان الاستدعاء لتتمكن من حفظها في متغير أو استخدامها في عمليات أخرى.',
+    example: 'def square(x):\n    return x * x\n\nprint(square(6))',
+    starter: '# عرّف دالة اسمها double(n) تُرجع ضعف الرقم\ndef double(n):\n    pass\n\nprint(double(7))\n',
+    task: 'اكتب دالة باسم double(n) تُرجع n * 2 باستخدام return، ثم اختبرها بطباعة double(7).',
+    hints: [
+      'استبدل pass بـ: return n * 2',
+      'تأكد من وجود print(double(7)) لرؤية الناتج 14.'
+    ],
+    solution: 'def double(n):\n    return n * 2\n\nprint(double(7))\n',
+    miniQ: {
+      q: 'ما الفرق الأساسي بين print و return داخل الدالة؟',
+      options: [
+        'لا يوجد فرق بينهما',
+        'print تُرجع القيمة للمتغير و return تطبعها فقط',
+        'print تعرض القيمة على الشاشة، و return تُعيدها للكود لاستخدامها لاحقًا',
+        'return تعمل مع الأرقام فقط'
+      ],
+      answer: 2,
+      explain: 'الدالة التي تستخدم print فقط بدون return تُرجع None، بينما return تجعل النتيجة قابلة للتخزين والعمليات الحسابية.'
+    },
+    check: async (code) => {
+      const r = await runPython(code);
+      if (r.error) return { ok: false, items: [{ pass: false, msg: explainErrorArabic(r.error) }] };
+      let t1 = false, t2 = false;
+      try {
+        t1 = (await r.callFunc('double', [5])) === 10;
+        t2 = (await r.callFunc('double', [-3])) === -6;
+      } catch (e) {
+        return { ok: false, items: [{ pass: false, msg: 'تأكد من تعريف دالة باسم double تستقبل معاملًا واحدًا n' }] };
+      }
+      return {
+        ok: t1 && t2,
+        items: [
+          { pass: t1, msg: t1 ? 'double(5) أعادت 10' : 'double(5) يجب أن تُرجع 10 باستخدام return' },
+          { pass: t2, msg: t2 ? 'double(-3) أعادت -6' : 'double(-3) يجب أن تُرجع -6' }
+        ]
+      };
+    }
+  },
+  {
+    id: 'dicts',
+    badge: 'الدرس 8',
+    title: 'القواميس والمشروع المصغّر — dict',
+    explain: 'القاموس يخزّن البيانات في أزواج {مفتاح: قيمة}. يمكنك إضافة مفتاح جديد بـ d["new"] = val والمرور على جميع العناصر عبر for k, v in d.items():.',
+    example: 'student = {"name": "منى", "grade": 92}\nstudent["passed"] = True\nfor k, v in student.items():\n    print(f"{k}: {v}")',
+    starter: 'scores = {"علي": 80, "سارة": 95, "عمر": 75}\n# أضف "منى": 90 ثم احسب واطبع أعلى درجة\n',
+    task: 'أضف الطالبة "منى" بدرجة 90 إلى القاموس scores، ثم اطبع متوسط الدرجات باستخدام sum(scores.values()) / len(scores).',
+    hints: [
+      'لإضافة عنصر: scores["منى"] = 90',
+      'المتوسط: print(sum(scores.values()) / len(scores))'
+    ],
+    solution: 'scores = {"علي": 80, "سارة": 95, "عمر": 75}\nscores["منى"] = 90\navg = sum(scores.values()) / len(scores)\nprint(f"متوسط الصف: {avg}")\n',
+    miniQ: {
+      q: 'أي طريقة آمنة لقراءة مفتاح قد لا يكون موجودًا في القاموس d بدون حدوث KeyError؟',
+      options: ['d["x"]', 'd.get("x", 0)', 'd.pop("x")', 'd.find("x")'],
+      answer: 1,
+      explain: 'الدالة d.get(key, default) تُرجع القيمة الافتراضية (مثل 0) بدلًا من إيقاف البرنامج بخطأ KeyError.'
+    },
+    check: async (code) => {
+      const r = await runPython(code);
+      if (r.error) return { ok: false, items: [{ pass: false, msg: explainErrorArabic(r.error) }] };
+      const sc = r.getVar('scores');
+      const hasMuna = sc && sc.__pyDict && sc.map.has('str:منى') && sc.map.get('str:منى')[1] === 90;
+      const printed = r.stdout.includes('85');
+      return {
+        ok: hasMuna && printed,
+        items: [
+          { pass: hasMuna, msg: hasMuna ? 'تمت إضافة "منى": 90 للقاموس' : 'أضف scores["منى"] = 90' },
+          { pass: printed, msg: printed ? 'تمت طباعة متوسط الدرجات الصحيح (85)' : 'اطبع متوسط القيم (المتوقع 85.0)' }
+        ]
+      };
+    }
+  }
+];
+
+const FREE_TEMPLATES = [
+  {
+    id: 'calc',
+    title: 'آلة حاسبة تفاعلية',
+    desc: 'تستخدم input() والشروط',
+    code: 'a = float(input("الرقم الأول: "))\nop = input("العملية (+ - * /): ")\nb = float(input("الرقم الثاني: "))\n\nif op == "+":\n    print("النتيجة:", a + b)\nelif op == "-":\n    print("النتيجة:", a - b)\nelif op == "*":\n    print("النتيجة:", a * b)\nelif op == "/":\n    print("النتيجة:", a / b if b != 0 else "لا يمكن القسمة على صفر")\nelse:\n    print("عملية غير معروفة")\n'
+  },
+  {
+    id: 'mul',
+    title: 'جدول الضرب',
+    desc: 'حلقات for متداخلة و f-string',
+    code: 'num = 7\nprint(f"=== جدول ضرب {num} ===")\nfor i in range(1, 11):\n    print(f"{num} × {i:2} = {num * i}")\n'
+  },
+  {
+    id: 'guess',
+    title: 'لعبة تخمين الرقم',
+    desc: 'random + while + if',
+    code: 'import random\n\nsecret = random.randint(1, 10)\nprint("خمّن رقمًا من 1 إلى 10!")\n\nfor attempt in range(1, 4):\n    guess = int(input(f"محاولة {attempt}: "))\n    if guess == secret:\n        print("رائع! إجابتك صحيحة 🎉")\n        break\n    elif guess < secret:\n        print("الرقم السري أكبر!")\n    else:\n        print("الرقم السري أصغر!")\nelse:\n    print(f"انتهت المحاولات — الرقم كان {secret}")\n'
+  },
+  {
+    id: 'words',
+    title: 'محلل وعداد الكلمات',
+    desc: 'نصوص وقواميس',
+    code: 'text = "بايثون لغة سهلة و بايثون لغة قوية و ممتعة"\nwords = text.split()\ncounts = {}\n\nfor w in words:\n    counts[w] = counts.get(w, 0) + 1\n\nfor word, c in counts.items():\n    print(f"{word}: {c}")\n'
+  },
+  {
+    id: 'fib',
+    title: 'متتالية فيبوناتشي',
+    desc: 'دالة + قائمة',
+    code: 'def fibonacci(n):\n    seq = [0, 1]\n    while len(seq) < n:\n        seq.append(seq[-1] + seq[-2])\n    return seq[:n]\n\nprint("أول 10 أرقام:", fibonacci(10))\n'
+  },
+  {
+    id: 'stars',
+    title: 'رسم هرم بالنجوم',
+    desc: 'ضرب النصوص + حلقات',
+    code: 'rows = 6\nfor i in range(1, rows + 1):\n    spaces = " " * (rows - i)\n    stars = "*" * (2 * i - 1)\n    print(spaces + stars)\n'
+  }
+];
+
+const QUIZ_BANK = [
+  { q: 'ما ناتج: print(10 // 3) ؟', code: 'print(10 // 3)', options: ['3.33', '3', '1', '4'], answer: 1, explain: 'العامل // يقوم بالقسمة الصحيحة مع حذف الكسور، لذا 10 // 3 يساوي 3.' },
+  { q: 'ما ناتج: print(10 % 3) ؟', code: 'print(10 % 3)', options: ['3', '0', '1', '3.3'], answer: 2, explain: 'العامل % يُرجع باقي القسمة. 10 تقسيم 3 تساوي 3 والباقي 1.' },
+  { q: 'ما نوع القيمة False ؟', code: 'type(False)', options: ['str', 'int', 'bool', 'NoneType'], answer: 2, explain: 'True و False هما القيمتان الوحيدتان للنوع المنطقي bool.' },
+  { q: 'ما ناتج: "hi" * 3 ؟', code: 'print("hi" * 3)', options: ['خطأ', '"hihihi"', '"hi 3"', '"hi+3"'], answer: 1, explain: 'ضرب النص بعدد صحيح يكرّره بذلك العدد: "hihihi".' },
+  { q: 'كيف نحصل على عدد عناصر القائمة nums ؟', code: 'nums = [4, 5, 6]', options: ['nums.size()', 'count(nums)', 'len(nums)', 'nums.length'], answer: 2, explain: 'الدالة المدمجة len() تعيد عدد العناصر في القوائم والنصوص والقواميس.' },
+  { q: 'ما قيمة len({"a": 1, "b": 2}) ؟', code: 'len({"a": 1, "b": 2})', options: ['4', '2', '1', 'خطأ'], answer: 1, explain: 'len() على القاموس تحسب عدد الأزواج (المفاتيح)، وهما مفتاحان: "a" و "b".' },
+  { q: 'ما ناتج: [x * 2 for x in range(3)] ؟', code: 'print([x * 2 for x in range(3)])', options: ['[2, 4, 6]', '[0, 2, 4]', '[0, 1, 2]', '[1, 2, 3]'], answer: 1, explain: 'range(3) تعطي 0، 1، 2 وبعد ضرب كل عنصر في 2 نحصل على [0, 2, 4].' },
+  { q: 'ما ناتج: "python"[::-1] ؟', code: 'print("python"[::-1])', options: ['"python"', '"nohtyp"', '"n"', '"pytho"'], answer: 1, explain: 'الشريحة [::-1] بخطوة -1 تعكس ترتيب النص أو القائمة.' },
+  { q: 'أي عبارة تخرج من الحلقة فورًا قبل انتهائها؟', code: 'for i in range(10):\n    if i == 3:\n        ___', options: ['stop', 'exit', 'break', 'continue'], answer: 2, explain: 'break تنهي الحلقة فورًا، بينما continue تتخطى الدورة الحالية وتنتقل للدورة التالية.' },
+  { q: 'ما قيمة x بعد: a, b = 3, 5; a, b = b, a ؟', code: 'a, b = 3, 5\na, b = b, a\nprint(a, b)', options: ['3 5', '5 3', '5 5', '3 3'], answer: 1, explain: 'فكّ الصفوف (Tuple Unpacking) يسمح بتبديل قيمتي متغيرين في سطر واحد بسهولة!' }
+];
+
+function buildContextualQuestion(code, res) {
+  const f = (res && res.features) ? res.features : [];
+  const vars = (res && res.vars) ? res.vars : [];
+
+  if (res && res.error) {
+    return {
+      q: `ظهر خطأ من نوع ${res.error.pyType} في السطر ${res.error.line}. ما السبب الأقرب لهذا الخطأ؟`,
+      options: [
+        explainErrorArabic(res.error),
+        'متصفحك يحتاج تحديثًا لتشغيل بايثون',
+        'كلمة Python محجوزة لا يجوز كتابتها في المحرر'
+      ].sort(() => Math.random() - 0.5),
+      answerText: explainErrorArabic(res.error),
+      explain: `الخطأ الفعلي في السطر ${res.error.line}: ${res.error.message}`
+    };
+  }
+  if (f.includes('for') && /range\(/.test(code)) {
+    const m = code.match(/range\(\s*(\d+)(?:\s*,\s*(\d+))?\s*\)/);
+    if (m) {
+      const start = m[2] ? Number(m[1]) : 0;
+      const stop = m[2] ? Number(m[2]) : Number(m[1]);
+      const count = Math.max(0, stop - start);
+      return {
+        q: `في كودك يوجد range(${m[2] ? `${start}, ${stop}` : stop}). كم مرة ستدور الحلقة؟`,
+        options: [`${count} مرات`, `${count + 1} مرات`, `${Math.max(0, count - 1)} مرات`, 'لا نهائية'],
+        answerText: `${count} مرات`,
+        explain: `في بايثون، الحد الأخير (${stop}) غير داخل في النطاق، لذا تبدأ من ${start} وتتوقف عند ${stop - 1} (${count} تكرارات).`
+      };
+    }
+  }
+  if (f.includes('def')) {
+    return {
+      q: 'لماذا نفضّل كتابة return داخل الدالة بدلًا من الاكتفاء بـ print ؟',
+      options: [
+        'لإرجاع القيمة بحيث يمكن تخزينها في متغير أو استخدامها في حساب آخر',
+        'لأن print لا تعمل داخل الدوال أبدًا',
+        'لأن return تُسرّع الإنترنت'
+      ],
+      answerText: 'لإرجاع القيمة بحيث يمكن تخزينها في متغير أو استخدامها في حساب آخر',
+      explain: 'استخدام return يجعل الدالة قابلة لإعادة الاستخدام في تعبيرات واختبارات أخرى، بينما print تطبع فقط وتُرجع None.'
+    };
+  }
+  if (vars.length > 0) {
+    const v = vars[Math.floor(Math.random() * vars.length)];
+    const wrongTypes = ['int', 'str', 'float', 'list', 'dict', 'bool'].filter(t => t !== v.type);
+    const chosen = [v.type, wrongTypes[0], wrongTypes[1]].sort(() => Math.random() - 0.5);
+    return {
+      q: `ما نوع المتغير «${v.name}» بعد تشغيل كودك (type(${v.name}))؟`,
+      options: chosen,
+      answerText: v.type,
+      explain: `قيمة ${v.name} الحالية هي ${v.value}، لذا نوعها في بايثون هو ${v.type}.`
+    };
+  }
+  const pick = QUIZ_BANK[Math.floor(Math.random() * QUIZ_BANK.length)];
+  return {
+    q: pick.q,
+    options: pick.options,
+    answerText: pick.options[pick.answer],
+    explain: pick.explain
+  };
+}
+
+/* ============================================================================
+ * 4. SYNTAX HIGHLIGHTER (HTML SAFE, THEME-AWARE)
+ * ============================================================================ */
+
+function escHtml(s) {
+  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function highlightPython(code) {
+  const re = /(#[^\n]*)|([fFrRbBuU]?"""[\s\S]*?"""|[fFrRbBuU]?'''[\s\S]*?'''|[fFrRbBuU]?"(?:\\.|[^"\\\n])*"|[fFrRbBuU]?'(?:\\.|[^'\\\n])*')|(\b(?:0x[0-9a-fA-F_]+|0b[01_]+|\d+(?:\.\d+)?)\b)|(\b(?:def|return|if|elif|else|for|while|in|not|and|or|is|break|continue|pass|import|from|as|try|except|finally|raise|global|del|lambda|with|class|yield)\b)|(\b(?:True|False|None)\b)|(\b(?:print|input|len|range|int|float|str|bool|list|tuple|dict|set|type|abs|round|min|max|sum|sorted|reversed|enumerate|zip|map|filter|any|all|pow|divmod|chr|ord)\b)|(\b[A-Za-z_][A-Za-z0-9_]*(?=\s*\())/g;
+  let out = '';
+  let last = 0;
+  let m;
+  while ((m = re.exec(code)) !== null) {
+    out += escHtml(code.slice(last, m.index));
+    const [full, com, str, num, kw, boolv, bi, fn] = m;
+    if (com) out += `<span class="tok-com">${escHtml(com)}</span>`;
+    else if (str) out += `<span class="tok-str">${escHtml(str)}</span>`;
+    else if (num) out += `<span class="tok-num">${escHtml(num)}</span>`;
+    else if (kw) out += `<span class="tok-kw">${escHtml(kw)}</span>`;
+    else if (boolv) out += `<span class="tok-bool">${escHtml(boolv)}</span>`;
+    else if (bi) out += `<span class="tok-bi">${escHtml(bi)}</span>`;
+    else if (fn) out += `<span class="tok-fn">${escHtml(fn)}</span>`;
+    else out += escHtml(full);
+    last = m.index + full.length;
+  }
+  out += escHtml(code.slice(last));
+  if (code.endsWith('\n')) out += ' ';
+  return out;
+}
+
+/* ============================================================================
+ * 5. UI STATE, STORAGE, AND EVENT WIRING
+ * ============================================================================ */
+
+const STORAGE_KEY = 'py_live_tutor_v1';
+const state = {
+  mode: 'learn',         // 'learn' | 'free' | 'quiz'
+  dock: 'tutor',         // 'tutor' | 'vars' | 'cheat'
+  lessonIdx: 0,
+  completed: new Set(),
+  xp: 0,
+  hintStep: 0,
+  freeCode: FREE_TEMPLATES[0].code,
+  fontSize: 13,
+  autoRun: true,
+  lastResult: null,
+  errorLine: null,
+  runId: 0,
+  stopFlag: false,
+  inputResolver: null,
+  quizPos: 0,
+  quizScore: 0,
+  quizAnswered: false,
+  miniQuizDone: {}
+};
+
+try {
+  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+  if (Array.isArray(saved.completed)) state.completed = new Set(saved.completed);
+  if (typeof saved.xp === 'number') state.xp = saved.xp;
+  if (typeof saved.lessonIdx === 'number' && saved.lessonIdx < LESSONS.length) state.lessonIdx = saved.lessonIdx;
+  if (typeof saved.freeCode === 'string') state.freeCode = saved.freeCode;
+} catch {}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      completed: Array.from(state.completed),
+      xp: state.xp,
+      lessonIdx: state.lessonIdx,
+      freeCode: state.freeCode
+    }));
+  } catch {}
+}
+
+const el = id => document.getElementById(id);
+const codeInput = el('code-input');
+const codeHighlight = el('code-highlight');
+const lineNumbers = el('line-numbers');
+const consoleOut = el('console-output');
+const inputForm = el('console-input-form');
+const inputField = el('console-input-field');
+const inputLabel = el('console-input-label');
+
+function updateProgressUI() {
+  el('xp-badge').textContent = `${state.xp} XP`;
+  el('progress-badge').textContent = `${state.completed.size}/${LESSONS.length}`;
+  el('progress-bar').style.width = `${Math.round((state.completed.size / LESSONS.length) * 100)}%`;
+}
+
+function renderSidebar() {
+  const list = el('sidebar-list');
+  if (state.mode === 'free') {
+    el('sidebar-title').textContent = 'قوالب جاهزة';
+    el('sidebar-sub').textContent = `${FREE_TEMPLATES.length} أمثلة`;
+    list.innerHTML = FREE_TEMPLATES.map(tpl => `
+      <button type="button" data-tpl="${tpl.id}" class="w-full text-right px-3 py-2 rounded-lg border border-transparent hover:bg-[var(--accent)] transition flex flex-col gap-0.5">
+        <span class="text-xs font-semibold text-[var(--foreground)]">${tpl.title}</span>
+        <span class="text-xs text-[var(--muted-foreground)]">${tpl.desc}</span>
+      </button>
+    `).join('');
+    list.querySelectorAll('[data-tpl]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tpl = FREE_TEMPLATES.find(t => t.id === btn.dataset.tpl);
+        if (!tpl) return;
+        setEditorCode(tpl.code);
+        state.freeCode = tpl.code;
+        saveState();
+        if (!/\binput\s*\(/.test(tpl.code)) executeCurrentCode();
+        else { clearConsole(); appendConsole('اضغط «تشغيل» للبدء والتفاعل مع input()\n', 'muted'); }
+      });
+    });
+  } else {
+    el('sidebar-title').textContent = 'مسار التعلّم';
+    el('sidebar-sub').textContent = `${state.completed.size}/${LESSONS.length} مكتمل`;
+    list.innerHTML = LESSONS.map((les, idx) => {
+      const done = state.completed.has(les.id);
+      const active = state.mode === 'learn' && idx === state.lessonIdx;
+      return `
+        <button type="button" data-lesson="${idx}"
+          class="w-full text-right px-2.5 py-2 rounded-lg border transition flex items-center gap-2.5 ${active ? 'bg-[var(--accent)] border-[var(--border)] font-semibold' : 'border-transparent hover:bg-[var(--content)]'}">
+          <span class="w-5 h-5 rounded-full text-xs flex items-center justify-center shrink-0 tabular-nums border ${done ? 'bg-[var(--success)] text-[var(--background)] border-[var(--success)]' : 'bg-[var(--content)] text-[var(--muted-foreground)] border-[var(--border)]'}">
+            ${done ? '✓' : idx + 1}
+          </span>
+          <span class="text-xs truncate flex-1">${les.title}</span>
+        </button>
+      `;
+    }).join('');
+    list.querySelectorAll('[data-lesson]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.mode = 'learn';
+        state.lessonIdx = Number(btn.dataset.lesson);
+        state.hintStep = 0;
+        saveState();
+        applyMode();
+        renderLesson();
+        renderSidebar();
+        el('sidebar-panel').classList.add('hidden');
+        el('sidebar-panel').classList.add('lg:block');
+      });
+    });
+  }
+}
+
+function applyMode() {
+  document.querySelectorAll('.mode-btn').forEach(btn => {
+    const active = btn.dataset.mode === state.mode;
+    btn.className = `mode-btn px-2.5 py-1 rounded-md text-xs font-medium transition ${active ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}`;
+  });
+  el('quiz-mode-panel').classList.toggle('hidden', state.mode !== 'quiz');
+  el('workspace-panel').classList.toggle('hidden', state.mode === 'quiz');
+  el('lesson-card').classList.toggle('hidden', state.mode !== 'learn');
+  el('free-banner').classList.toggle('hidden', state.mode !== 'free');
+
+  if (state.mode === 'free') {
+    setEditorCode(state.freeCode);
+    renderLiveTutor();
+  } else if (state.mode === 'learn') {
+    renderLesson();
+  } else if (state.mode === 'quiz') {
+    renderQuizMode();
+  }
+  renderSidebar();
+}
+
+function applyDock() {
+  document.querySelectorAll('.dock-tab').forEach(btn => {
+    const active = btn.dataset.dock === state.dock;
+    btn.className = `dock-tab px-3 py-2.5 text-xs font-semibold border-b-2 transition ${active ? 'border-[var(--primary)] text-[var(--foreground)]' : 'border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}`;
+  });
+  el('dock-tutor').classList.toggle('hidden', state.dock !== 'tutor');
+  el('dock-vars').classList.toggle('hidden', state.dock !== 'vars');
+  el('dock-cheat').classList.toggle('hidden', state.dock !== 'cheat');
+}
+
+function renderLesson() {
+  const les = LESSONS[state.lessonIdx];
+  el('lesson-badge').textContent = les.badge;
+  el('lesson-title').textContent = les.title;
+  el('lesson-explain').textContent = les.explain;
+  el('lesson-example-code').textContent = les.example;
+  el('lesson-task').textContent = les.task;
+  el('prev-lesson-btn').disabled = state.lessonIdx === 0;
+  el('next-lesson-btn').disabled = state.lessonIdx === LESSONS.length - 1;
+
+  const pill = el('lesson-status-pill');
+  if (state.completed.has(les.id)) {
+    pill.textContent = 'مكتمل ✓';
+    pill.className = 'text-xs font-semibold px-2 py-0.5 rounded-full bg-[var(--success)] text-[var(--background)]';
+  } else {
+    pill.className = 'hidden';
+  }
+
+  el('hints-area').innerHTML = '';
+  el('hints-area').classList.add('hidden');
+  el('check-result').classList.add('hidden');
+  el('dynamic-question-box').classList.add('hidden');
+  state.hintStep = 0;
+
+  setEditorCode(les.starter);
+  renderMiniQuiz(les);
+  clearConsole();
+  if (state.autoRun && !/\binput\s*\(/.test(les.starter)) {
+    executeCurrentCode();
+  } else {
+    appendConsole('اكتب حلك هنا واضغط «تشغيل» أو «تحقق من الحل»\n', 'muted');
+  }
+}
+
+function renderMiniQuiz(les) {
+  const box = el('lesson-mini-quiz');
+  const mq = les.miniQ;
+  const answered = state.miniQuizDone[les.id];
+  box.innerHTML = `
+    <div class="flex items-center justify-between gap-2 flex-wrap">
+      <div class="text-xs font-bold text-[var(--muted-foreground)]">سؤال سريع للفهم:</div>
+      ${answered !== undefined ? `<span class="text-xs font-semibold ${answered === mq.answer ? 'text-[var(--success)]' : 'text-[var(--error)]'}">${answered === mq.answer ? 'إجابة صحيحة! +10 XP' : 'جرّب مراجعة الشرح'}</span>` : ''}
+    </div>
+    <div class="text-xs sm:text-sm font-medium">${escHtml(mq.q)}</div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+      ${mq.options.map((opt, idx) => {
+        let cls = 'bg-[var(--card)] border-[var(--border)] hover:bg-[var(--accent)] text-[var(--foreground)]';
+        if (answered !== undefined) {
+          if (idx === mq.answer) cls = 'bg-[var(--success)] text-[var(--background)] border-[var(--success)] font-semibold';
+          else if (idx === answered) cls = 'bg-[var(--error)] text-[var(--background)] border-[var(--error)]';
+          else cls = 'bg-[var(--card)] border-[var(--card-border)] text-[var(--muted-foreground)] opacity-70';
+        }
+        return `<button type="button" data-mq="${idx}" class="text-right px-2.5 py-1.5 rounded-lg text-xs border transition ${cls}" ${answered !== undefined ? 'disabled' : ''}>${escHtml(opt)}</button>`;
+      }).join('')}
+    </div>
+    ${answered !== undefined ? `<div class="text-xs text-[var(--muted-foreground)] pt-1 border-t border-[var(--card-border)] leading-relaxed">${escHtml(mq.explain)}</div>` : ''}
+  `;
+  if (answered === undefined) {
+    box.querySelectorAll('[data-mq]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const pick = Number(btn.dataset.mq);
+        state.miniQuizDone[les.id] = pick;
+        if (pick === mq.answer) {
+          state.xp += 10;
+          saveState();
+          updateProgressUI();
+        }
+        renderMiniQuiz(les);
+      });
+    });
+  }
+}
+
+function renderQuizMode() {
+  const body = el('quiz-card-body');
+  el('quiz-total').textContent = QUIZ_BANK.length;
+  el('quiz-score').textContent = state.quizScore;
+  if (state.quizPos >= QUIZ_BANK.length) {
+    el('quiz-idx').textContent = QUIZ_BANK.length;
+    body.innerHTML = `
+      <div class="text-center py-6 space-y-3">
+        <div class="text-2xl font-bold">انتهت الجلسة! نتيجتك ${state.quizScore} / ${QUIZ_BANK.length}</div>
+        <p class="text-sm text-[var(--muted-foreground)]">عمل رائع! كلما درّبت نفسك أكثر أصبحت قراءة كود بايثون تلقائية تمامًا.</p>
+        <button id="restart-quiz-btn" type="button" class="px-4 py-2 rounded-lg text-sm font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition">أعد الجلسة</button>
+      </div>
+    `;
+    el('restart-quiz-btn').addEventListener('click', () => {
+      state.quizPos = 0; state.quizScore = 0; state.quizAnswered = false;
+      renderQuizMode();
+    });
+    return;
+  }
+  el('quiz-idx').textContent = state.quizPos + 1;
+  const item = QUIZ_BANK[state.quizPos];
+  body.innerHTML = `
+    <div class="space-y-3">
+      <h3 class="text-base font-bold">${escHtml(item.q)}</h3>
+      <pre dir="ltr" class="code-font text-xs sm:text-sm bg-[var(--content)] border border-[var(--card-border)] rounded-lg p-3 overflow-x-auto m-0 text-[var(--code-foreground)]">${escHtml(item.code)}</pre>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        ${item.options.map((opt, idx) => `
+          <button type="button" data-qopt="${idx}" class="quiz-opt text-right px-3.5 py-2.5 rounded-lg text-sm border border-[var(--border)] bg-[var(--content)] hover:bg-[var(--accent)] transition">${escHtml(opt)}</button>
+        `).join('')}
+      </div>
+      <div id="quiz-explain" class="hidden rounded-lg p-3 text-xs sm:text-sm border border-[var(--card-border)] bg-[var(--content)] leading-relaxed"></div>
+      <div class="flex justify-end">
+        <button id="quiz-next-btn" type="button" class="hidden px-4 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition">السؤال التالي</button>
+      </div>
+    </div>
+  `;
+  body.querySelectorAll('.quiz-opt').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (state.quizAnswered) return;
+      state.quizAnswered = true;
+      const pick = Number(btn.dataset.qopt);
+      if (pick === item.answer) {
+        state.quizScore++;
+        state.xp += 10;
+        saveState();
+        updateProgressUI();
+      }
+      el('quiz-score').textContent = state.quizScore;
+      body.querySelectorAll('.quiz-opt').forEach((b, i) => {
+        b.disabled = true;
+        if (i === item.answer) b.className = 'quiz-opt text-right px-3.5 py-2.5 rounded-lg text-sm border bg-[var(--success)] text-[var(--background)] border-[var(--success)] font-semibold';
+        else if (i === pick) b.className = 'quiz-opt text-right px-3.5 py-2.5 rounded-lg text-sm border bg-[var(--error)] text-[var(--background)] border-[var(--error)]';
+        else b.className = 'quiz-opt text-right px-3.5 py-2.5 rounded-lg text-sm border border-[var(--card-border)] bg-[var(--content)] text-[var(--muted-foreground)] opacity-65';
+      });
+      const exp = el('quiz-explain');
+      exp.textContent = (pick === item.answer ? 'إجابة صحيحة! ' : 'ليس تمامًا — ') + item.explain;
+      exp.classList.remove('hidden');
+      el('quiz-next-btn').classList.remove('hidden');
+    });
+  });
+  el('quiz-next-btn').addEventListener('click', () => {
+    state.quizPos++; state.quizAnswered = false;
+    renderQuizMode();
+  });
+}
+
+/* Editor Rendering & Sync */
+function syncEditor() {
+  const code = codeInput.value;
+  codeHighlight.innerHTML = highlightPython(code);
+  const count = code.split('\n').length;
+  let g = '';
+  for (let i = 1; i <= count; i++) {
+    const errCls = state.errorLine === i ? ' gutter-error' : '';
+    g += `<div class="gutter-line${errCls}">${i}</div>`;
+  }
+  lineNumbers.innerHTML = g;
+  codeHighlight.scrollTop = codeInput.scrollTop;
+  codeHighlight.scrollLeft = codeInput.scrollLeft;
+  lineNumbers.scrollTop = codeInput.scrollTop;
+  updateCursorPos();
+}
+
+function setEditorCode(code) {
+  codeInput.value = code;
+  state.errorLine = null;
+  syncEditor();
+}
+
+function updateCursorPos() {
+  const pos = codeInput.selectionStart || 0;
+  const before = codeInput.value.slice(0, pos);
+  const lines = before.split('\n');
+  el('cursor-line').textContent = lines.length;
+  el('cursor-col').textContent = lines[lines.length - 1].length + 1;
+}
+
+function applyFontSize() {
+  const sz = `${state.fontSize}px`;
+  codeInput.style.fontSize = sz;
+  codeHighlight.style.fontSize = sz;
+  lineNumbers.style.fontSize = sz;
+}
+
+/* Console helpers */
+function clearConsole() {
+  consoleOut.innerHTML = '';
+  cancelPendingInput();
+}
+
+function appendConsole(text, kind = 'stdout') {
+  const span = document.createElement('span');
+  if (kind === 'error') span.className = 'text-[var(--error)] font-medium';
+  else if (kind === 'muted') span.className = 'text-[var(--muted-foreground)] italic';
+  else if (kind === 'input') span.className = 'text-[var(--link)] font-semibold';
+  else if (kind === 'prompt') span.className = 'text-[var(--warning)]';
+  span.textContent = text;
+  consoleOut.appendChild(span);
+  consoleOut.scrollTop = consoleOut.scrollHeight;
+}
+
+function cancelPendingInput() {
+  if (state.inputResolver) {
+    const res = state.inputResolver;
+    state.inputResolver = null;
+    res('');
+  }
+  inputForm.classList.add('hidden');
+}
+
+function requestUserInput(promptText) {
+  return new Promise(resolve => {
+    state.inputResolver = resolve;
+    inputLabel.textContent = promptText || 'أدخل قيمة:';
+    inputField.value = '';
+    inputForm.classList.remove('hidden');
+    setTimeout(() => inputField.focus(), 10);
+  });
+}
+
+inputForm.addEventListener('submit', e => {
+  e.preventDefault();
+  if (!state.inputResolver) return;
+  const val = inputField.value;
+  const resolve = state.inputResolver;
+  state.inputResolver = null;
+  inputForm.classList.add('hidden');
+  resolve(val);
+});
+
+/* Execution */
+async function executeCurrentCode(isAuto = false) {
+  const code = codeInput.value;
+  if (isAuto && /\binput\s*\(/.test(code)) {
+    el('console-hint').textContent = 'يحتوي الكود على input() — اضغط «تشغيل» للتفاعل';
+    el('live-status-text').textContent = 'بانتظار التشغيل';
+    renderLiveTutor();
+    return;
+  }
+
+  state.stopFlag = false;
+  cancelPendingInput();
+  const myRun = ++state.runId;
+  clearConsole();
+  state.errorLine = null;
+  el('live-status-text').textContent = 'جاري التشغيل...';
+  el('live-status-dot').firstElementChild.className = 'w-2 h-2 rounded-full bg-[var(--warning)] pulse-soft';
+  if (!isAuto) el('stop-btn').classList.remove('hidden');
+
+  const res = await runPython(code, {
+    onPrint: (txt, isPrompt, isEcho) => {
+      if (myRun !== state.runId) return;
+      appendConsole(txt, isPrompt ? 'prompt' : (isEcho ? 'input' : 'stdout'));
+    },
+    onInput: async (prompt) => {
+      if (myRun !== state.runId) return '';
+      return await requestUserInput(prompt);
+    },
+    shouldStop: () => state.stopFlag || myRun !== state.runId
+  });
+
+  if (myRun !== state.runId) return;
+  el('stop-btn').classList.add('hidden');
+  state.lastResult = res;
+
+  if (res.error && res.error.pyType !== 'Interrupted') {
+    state.errorLine = res.error.line;
+    appendConsole(`\n${res.error.pyType} (line ${res.error.line}): ${res.error.message}\n`, 'error');
+    el('live-status-text').textContent = `خطأ سطر ${res.error.line}`;
+    el('live-status-dot').firstElementChild.className = 'w-2 h-2 rounded-full bg-[var(--error)]';
+    el('console-hint').textContent = 'راجع «المعلم المباشر» بالأسفل لشرح الخطأ';
+  } else if (res.error && res.error.pyType === 'Interrupted') {
+    appendConsole('\n[تم إيقاف التنفيذ]\n', 'muted');
+    el('live-status-text').textContent = 'متوقف';
+    el('live-status-dot').firstElementChild.className = 'w-2 h-2 rounded-full bg-[var(--muted-foreground)]';
+  } else {
+    if (!res.stdout) appendConsole('[انتهى التنفيذ بدون مخرجات — استخدم print() لعرض النتائج]\n', 'muted');
+    el('live-status-text').textContent = 'ناجح';
+    el('live-status-dot').firstElementChild.className = 'w-2 h-2 rounded-full bg-[var(--success)]';
+    el('console-hint').textContent = 'التنفيذ ناجح — اضغط «اسألني سؤالاً عن كودي»';
+  }
+  el('exec-time').textContent = `${res.elapsedMs.toFixed(1)} ms`;
+
+  syncEditor();
+  renderLiveTutor();
+  renderVarsInspector();
+}
+
+function renderLiveTutor() {
+  const tips = analyzeCodeLive(codeInput.value, state.lastResult);
+  const wrap = el('tutor-feedback');
+  if (!tips.length) {
+    wrap.innerHTML = `<div class="text-xs text-[var(--muted-foreground)]">ابدأ بكتابة كود بايثون ليحلله المعلم المباشر ويعطيك ملاحظات فورية.</div>`;
+    return;
+  }
+  wrap.innerHTML = tips.map(t => {
+    const color = t.kind === 'error'
+      ? 'border-[var(--error)] text-[var(--error)]'
+      : t.kind === 'warn'
+        ? 'border-[var(--warning)] text-[var(--warning)]'
+        : 'border-[var(--success)] text-[var(--success)]';
+    return `
+      <div class="rounded-lg bg-[var(--content)] border border-[var(--card-border)] p-2.5 flex items-start gap-2.5 text-xs">
+        <span class="shrink-0 mt-0.5 w-2 h-2 rounded-full ${t.kind === 'error' ? 'bg-[var(--error)]' : (t.kind === 'warn' ? 'bg-[var(--warning)]' : 'bg-[var(--success)]')}"></span>
+        <div class="space-y-0.5 flex-1 min-w-0">
+          <div class="font-bold ${color.split(' ')[1]}">${escHtml(t.title)}</div>
+          <div class="text-[var(--foreground)] leading-relaxed">${escHtml(t.text)}</div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderVarsInspector() {
+  const vars = state.lastResult ? state.lastResult.vars : [];
+  el('vars-count').textContent = vars.length;
+  const wrap = el('vars-table-wrap');
+  if (!vars.length) {
+    wrap.innerHTML = `<div class="text-xs text-[var(--muted-foreground)] py-3 text-center">لا توجد متغيرات مسجلة بعد. عرّف متغيرًا مثل <code dir="ltr" class="code-font">x = 10</code> وشغّل الكود.</div>`;
+    return;
+  }
+  wrap.innerHTML = `
+    <table class="w-full text-xs border-collapse">
+      <thead>
+        <tr class="border-b border-[var(--card-border)] text-[var(--muted-foreground)] text-right">
+          <th class="py-1.5 px-2 font-semibold">المتغير</th>
+          <th class="py-1.5 px-2 font-semibold">النوع</th>
+          <th class="py-1.5 px-2 font-semibold">القيمة الحالية</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${vars.map(v => `
+          <tr class="border-b border-[var(--card-border)] last:border-0">
+            <td dir="ltr" class="py-1.5 px-2 code-font font-semibold text-left text-[var(--link)]">${escHtml(v.name)}</td>
+            <td dir="ltr" class="py-1.5 px-2 code-font text-left"><span class="px-1.5 py-0.5 rounded bg-[var(--content)] border border-[var(--card-border)] text-[var(--chart-2)]">${escHtml(v.type)}</span></td>
+            <td dir="ltr" class="py-1.5 px-2 code-font text-left text-[var(--code-foreground)] break-all">${escHtml(v.value)}</td>
+          </tr>
+        `).join('')}
+      </tbody>
+    </table>
+  `;
+}
+
+function askDynamicQuestion() {
+  state.dock = 'tutor';
+  applyDock();
+  const qObj = buildContextualQuestion(codeInput.value, state.lastResult);
+  const box = el('dynamic-question-box');
+  box.classList.remove('hidden');
+  box.innerHTML = `
+    <div class="flex items-center justify-between gap-2">
+      <span class="text-xs font-bold text-[var(--primary)]">سؤال المعلم المباشر عن كودك</span>
+      <button id="close-dyn-q" type="button" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)]">إغلاق</button>
+    </div>
+    <p class="text-xs sm:text-sm font-medium leading-relaxed">${escHtml(qObj.q)}</p>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+      ${qObj.options.map((opt, idx) => `
+        <button type="button" data-dopt="${idx}" class="text-right px-2.5 py-1.5 rounded-lg text-xs border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--accent)] transition">${escHtml(opt)}</button>
+      `).join('')}
+    </div>
+    <div id="dyn-q-feedback" class="hidden text-xs leading-relaxed pt-1 border-t border-[var(--card-border)]"></div>
+  `;
+  el('close-dyn-q').addEventListener('click', () => box.classList.add('hidden'));
+  box.querySelectorAll('[data-dopt]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const picked = qObj.options[Number(btn.dataset.dopt)];
+      const ok = picked === qObj.answerText;
+      box.querySelectorAll('[data-dopt]').forEach(b => {
+        b.disabled = true;
+        const val = qObj.options[Number(b.dataset.dopt)];
+        if (val === qObj.answerText) b.className = 'text-right px-2.5 py-1.5 rounded-lg text-xs border bg-[var(--success)] text-[var(--background)] border-[var(--success)] font-semibold';
+        else if (b === btn) b.className = 'text-right px-2.5 py-1.5 rounded-lg text-xs border bg-[var(--error)] text-[var(--background)] border-[var(--error)]';
+        else b.className = 'text-right px-2.5 py-1.5 rounded-lg text-xs border border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)] opacity-65';
+      });
+      if (ok) { state.xp += 10; saveState(); updateProgressUI(); }
+      const fb = el('dyn-q-feedback');
+      fb.className = `text-xs leading-relaxed pt-2 border-t border-[var(--card-border)] ${ok ? 'text-[var(--success)]' : 'text-[var(--error)]'}`;
+      fb.textContent = (ok ? 'ممتاز! إجابة صحيحة (+10 XP). ' : 'حاول مرة أخرى لاحقًا. ') + qObj.explain;
+    });
+  });
+}
+
+/* Editor typing & smart indentation */
+let autoTimer = null;
+codeInput.addEventListener('input', () => {
+  if (state.mode === 'free') {
+    state.freeCode = codeInput.value;
+    saveState();
+  }
+  syncEditor();
+  clearTimeout(autoTimer);
+  autoTimer = setTimeout(() => {
+    if (state.autoRun) executeCurrentCode(true);
+    else renderLiveTutor();
+  }, 360);
+});
+
+codeInput.addEventListener('scroll', () => {
+  codeHighlight.scrollTop = codeInput.scrollTop;
+  codeHighlight.scrollLeft = codeInput.scrollLeft;
+  lineNumbers.scrollTop = codeInput.scrollTop;
+});
+codeInput.addEventListener('click', updateCursorPos);
+codeInput.addEventListener('keyup', updateCursorPos);
+
+codeInput.addEventListener('keydown', e => {
+  const start = codeInput.selectionStart;
+  const end = codeInput.selectionEnd;
+  const val = codeInput.value;
+
+  if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+    e.preventDefault();
+    executeCurrentCode(false);
+    return;
+  }
+  if ((e.ctrlKey || e.metaKey) && e.key === '/') {
+    e.preventDefault();
+    const ls = val.lastIndexOf('\n', start - 1) + 1;
+    let le = val.indexOf('\n', end);
+    if (le === -1) le = val.length;
+    const block = val.slice(ls, le).split('\n');
+    const allCommented = block.every(l => /^\s*#/.test(l) || l.trim() === '');
+    const updated = block.map(l => {
+      if (l.trim() === '') return l;
+      return allCommented ? l.replace(/^(\s*)#\s?/, '$1') : `# ${l}`;
+    }).join('\n');
+    codeInput.value = val.slice(0, ls) + updated + val.slice(le);
+    codeInput.setSelectionRange(ls, ls + updated.length);
+    codeInput.dispatchEvent(new Event('input'));
+    return;
+  }
+  if (e.key === 'Tab') {
+    e.preventDefault();
+    if (start === end) {
+      codeInput.value = val.slice(0, start) + '    ' + val.slice(end);
+      codeInput.setSelectionRange(start + 4, start + 4);
+    } else {
+      const ls = val.lastIndexOf('\n', start - 1) + 1;
+      const lines = val.slice(ls, end).split('\n');
+      const updated = e.shiftKey
+        ? lines.map(l => l.replace(/^ {1,4}/, '')).join('\n')
+        : lines.map(l => '    ' + l).join('\n');
+      codeInput.value = val.slice(0, ls) + updated + val.slice(end);
+      codeInput.setSelectionRange(ls, ls + updated.length);
+    }
+    codeInput.dispatchEvent(new Event('input'));
+    return;
+  }
+  if (e.key === 'Enter' && start === end) {
+    e.preventDefault();
+    const ls = val.lastIndexOf('\n', start - 1) + 1;
+    const curLine = val.slice(ls, start);
+    const indent = (curLine.match(/^\s*/) || [''])[0];
+    const extra = curLine.trimEnd().endsWith(':') ? '    ' : '';
+    const ins = '\n' + indent + extra;
+    codeInput.value = val.slice(0, start) + ins + val.slice(end);
+    codeInput.setSelectionRange(start + ins.length, start + ins.length);
+    codeInput.dispatchEvent(new Event('input'));
+    return;
+  }
+  const pairs = { '(': ')', '[': ']', '{': '}', '"': '"', "'": "'" };
+  if (pairs[e.key] && start === end) {
+    const nxt = val[start];
+    if ((e.key === '"' || e.key === "'") && nxt === e.key) {
+      e.preventDefault();
+      codeInput.setSelectionRange(start + 1, start + 1);
+      return;
+    }
+    e.preventDefault();
+    codeInput.value = val.slice(0, start) + e.key + pairs[e.key] + val.slice(end);
+    codeInput.setSelectionRange(start + 1, start + 1);
+    codeInput.dispatchEvent(new Event('input'));
+  }
+});
+
+/* Buttons Wiring */
+document.querySelectorAll('.mode-btn').forEach(btn => {
+  btn.addEventListener('click', () => { state.mode = btn.dataset.mode; applyMode(); });
+});
+document.querySelectorAll('.dock-tab').forEach(btn => {
+  btn.addEventListener('click', () => { state.dock = btn.dataset.dock; applyDock(); });
+});
+el('toggle-sidebar-btn').addEventListener('click', () => {
+  el('sidebar-panel').classList.toggle('hidden');
+});
+el('run-btn').addEventListener('click', () => executeCurrentCode(false));
+el('stop-btn').addEventListener('click', () => { state.stopFlag = true; cancelPendingInput(); });
+el('clear-console-btn').addEventListener('click', clearConsole);
+el('autorun-toggle').addEventListener('change', e => { state.autoRun = e.target.checked; });
+el('font-inc-btn').addEventListener('click', () => { state.fontSize = Math.min(20, state.fontSize + 1); applyFontSize(); syncEditor(); });
+el('font-dec-btn').addEventListener('click', () => { state.fontSize = Math.max(12, state.fontSize - 1); applyFontSize(); syncEditor(); });
+el('copy-btn').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(codeInput.value); el('copy-btn').textContent = 'تم النسخ'; }
+  catch { el('copy-btn').textContent = 'تعذّر النسخ'; }
+  setTimeout(() => { el('copy-btn').textContent = 'نسخ'; }, 1400);
+});
+el('download-btn').addEventListener('click', () => {
+  const blob = new Blob([codeInput.value], { type: 'text/x-python;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = state.mode === 'learn' ? `${LESSONS[state.lessonIdx].id}.py` : 'main.py';
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+el('reset-btn').addEventListener('click', () => {
+  if (state.mode === 'learn') setEditorCode(LESSONS[state.lessonIdx].starter);
+  else setEditorCode(FREE_TEMPLATES[0].code);
+  renderLiveTutor();
+});
+el('try-example-btn').addEventListener('click', () => {
+  const les = LESSONS[state.lessonIdx];
+  setEditorCode(les.example + '\n');
+  if (!/\binput\s*\(/.test(les.example)) executeCurrentCode(false);
+  else { clearConsole(); appendConsole('اضغط «تشغيل» لتجربة المثال التفاعلي مع input()\n', 'muted'); }
+});
+el('prev-lesson-btn').addEventListener('click', () => {
+  if (state.lessonIdx > 0) { state.lessonIdx--; saveState(); renderLesson(); renderSidebar(); }
+});
+el('next-lesson-btn').addEventListener('click', () => {
+  if (state.lessonIdx < LESSONS.length - 1) { state.lessonIdx++; saveState(); renderLesson(); renderSidebar(); }
+});
+el('hint-btn').addEventListener('click', () => {
+  const les = LESSONS[state.lessonIdx];
+  if (state.hintStep >= les.hints.length) return;
+  const area = el('hints-area');
+  area.classList.remove('hidden');
+  const div = document.createElement('div');
+  div.className = 'text-xs text-[var(--foreground)] bg-[var(--card)] border border-[var(--card-border)] rounded-lg px-2.5 py-1.5';
+  div.textContent = `تلميح ${state.hintStep + 1}: ${les.hints[state.hintStep]}`;
+  area.appendChild(div);
+  state.hintStep++;
+});
+el('solution-btn').addEventListener('click', () => {
+  const les = LESSONS[state.lessonIdx];
+  setEditorCode(les.solution);
+  if (!/\binput\s*\(/.test(les.solution)) executeCurrentCode(false);
+});
+el('check-btn').addEventListener('click', async () => {
+  const les = LESSONS[state.lessonIdx];
+  const resBox = el('check-result');
+  resBox.classList.remove('hidden');
+  resBox.className = 'rounded-lg p-2.5 text-xs space-y-1.5 border border-[var(--border)] bg-[var(--card)] fade-in';
+  resBox.innerHTML = 'جاري فحص حلك...';
+  const check = await les.check(codeInput.value);
+  const itemsHtml = check.items.map(it => `
+    <div class="flex items-center gap-2 ${it.pass ? 'text-[var(--success)]' : 'text-[var(--error)]'}">
+      <span class="font-bold shrink-0">${it.pass ? '✓' : '✗'}</span>
+      <span>${escHtml(it.msg)}</span>
+    </div>
+  `).join('');
+  if (check.ok) {
+    const firstTime = !state.completed.has(les.id);
+    if (firstTime) {
+      state.completed.add(les.id);
+      state.xp += 25;
+      saveState();
+      updateProgressUI();
+      renderSidebar();
+      el('lesson-status-pill').textContent = 'مكتمل ✓';
+      el('lesson-status-pill').className = 'text-xs font-semibold px-2 py-0.5 rounded-full bg-[var(--success)] text-[var(--background)]';
+    }
+    resBox.className = 'rounded-lg p-2.5 text-xs space-y-2 border border-[var(--success)] bg-[var(--card)] fade-in';
+    resBox.innerHTML = `
+      <div class="font-bold text-[var(--success)]">أحسنت! تم اجتياز التحدي بنجاح ${firstTime ? '(+25 XP)' : ''}</div>
+      ${itemsHtml}
+      ${state.lessonIdx < LESSONS.length - 1 ? `<button id="goto-next-btn" type="button" class="mt-1 px-3 py-1 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">الانتقال للدرس التالي</button>` : `<div class="text-[var(--foreground)] font-medium">رائع! أكملت جميع الدروس الثمانية!</div>`}
+    `;
+    const nb = el('goto-next-btn');
+    if (nb) nb.addEventListener('click', () => { state.lessonIdx++; saveState(); renderLesson(); renderSidebar(); });
+  } else {
+    resBox.className = 'rounded-lg p-2.5 text-xs space-y-1.5 border border-[var(--error)] bg-[var(--card)] fade-in';
+    resBox.innerHTML = `<div class="font-bold text-[var(--error)]">قريب جدًا! راجع النقاط التالية:</div>${itemsHtml}`;
+  }
+});
+
+el('ask-me-btn').addEventListener('click', askDynamicQuestion);
+el('free-ask-btn').addEventListener('click', askDynamicQuestion);
+
+
+/* Offline Theme Switcher */
+const THEME_KEY = "py_live_tutor_theme";
+function applyTheme(t) {
+  document.documentElement.setAttribute("data-theme", t);
+  const meta = el("theme-color-meta");
+  if (meta) meta.setAttribute("content", t === "light" ? "#f4f6f9" : "#0d1117");
+  const btn = el("theme-toggle-btn");
+  if (btn) btn.textContent = t === "light" ? "ليلي" : "نهاري";
+  try { localStorage.setItem(THEME_KEY, t); } catch {}
+}
+let savedTheme = "dark";
+try { savedTheme = localStorage.getItem(THEME_KEY) || "dark"; } catch {}
+applyTheme(savedTheme);
+el("theme-toggle-btn").addEventListener("click", () => {
+  const cur = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+  applyTheme(cur === "light" ? "dark" : "light");
+});
+
+/* Init */
+updateProgressUI();
+applyDock();
+applyMode();
+applyFontSize();
+
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}
+</script>
+</body>
+</html>
